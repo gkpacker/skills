@@ -1,158 +1,242 @@
 # Skills
 
-73 skills de auditoria para projetos Elixir e Phoenix, e o `audit-tree`, que roda várias em paralelo.
+73 audit skills for software projects, and `audit-tree`, which runs many of them in parallel.
 
-Funcionam no Claude Code, no Codex e em outros agentes que leem `SKILL.md`. Cada skill cobre um assunto, procura as regras do seu projeto antes de julgar e, por padrão, só gera um relatório: ela edita código apenas quando você pede. As instruções estão em inglês.
+They work in Claude Code, Codex and other agents that read `SKILL.md`. Each skill covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask.
 
-## Instalar
+There are two groups:
 
-```sh
-npx skills add gkpacker/skills
+- [**General**](#general) (`skills/general`): any language or framework. Most of these skills keep their Elixir search commands in a separate `references/elixir.md`.
+- [**Elixir**](#elixir) (`skills/elixir`): for Elixir, Phoenix, Ecto, Oban and the BEAM.
+
+## Install
+
+In an Elixir project, install both groups: the Elixir skills refer to general ones. In any other project, install only the general group. Skill descriptions use context in every session.
+
+### Claude Code
+
+```
+/plugin marketplace add gkpacker/skills
+/plugin install general-code-audit@gkpacker-skills
+/plugin install elixir-code-audit@gkpacker-skills
 ```
 
-Ou copie as pastas de `skills/` para `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex). Mantenha as pastas lado a lado: algumas skills usam arquivos de outras.
+Plugin skills have a prefix, for example `/general-code-audit:domain-language-audit`.
 
-## Usar
+### Claude Code on the web
 
-Peça pelo nome:
+Cloud sessions do not load the plugins installed on your computer. Add them to your account:
 
-> Use a `domain-language-audit` no contexto de pedidos.
+1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+2. Select **Add > Add marketplace** and enter `gkpacker/skills`.
+3. Turn on the plugins and start a new session.
 
-Para rodar várias, use a skill `audit-tree`. Com o Codex CLI instalado, há também um comando:
+Or install the skills in your project with the command below and commit the files it creates, including `.claude/skills/`.
+
+### Codex and other agents
 
 ```sh
-python3 <pasta-da-skill>/scripts/launch.py --list
-python3 <pasta-da-skill>/scripts/launch.py --audit-only --skills domain-language-audit,context-map-audit
+npx skills add gkpacker/skills                                             # both groups
+npx skills add https://github.com/gkpacker/skills/tree/main/skills/general  # general only
 ```
 
-Cada audit do `audit-tree` é um agente e consome tokens. Comece com poucos.
+You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general` and `elixir`, not the groups themselves, and keep them side by side: some skills use files from others.
 
-## Skills
+## Use
 
-### Arquitetura e DDD
+Ask for a skill by name:
 
-| Skill | O que verifica |
+> Use `domain-language-audit` on the orders context.
+
+To run several, use the `audit-tree` skill. With the Codex CLI installed, there is also a command:
+
+```sh
+python3 <skill-dir>/scripts/launch.py --list
+python3 <skill-dir>/scripts/launch.py --audit-only --skills domain-language-audit,context-map-audit
+python3 <skill-dir>/scripts/launch.py --audit-only --skills general
+```
+
+Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
+
+## General
+
+### Architecture and DDD
+
+| Skill | What it checks |
 |---|---|
-| [`domain-language-audit`](skills/domain-language-audit/SKILL.md) | Synonyms, homonyms and code terms that differ from the business language |
-| [`context-map-audit`](skills/context-map-audit/SKILL.md) | Subdomain classes and the kind of relationship between contexts and providers |
-| [`domain-boundary-audit`](skills/domain-boundary-audit/SKILL.md) | Context cohesion and competing owners |
-| [`domain-contract-audit`](skills/domain-contract-audit/SKILL.md) | Public API contracts and leaked internals |
-| [`domain-events-audit`](skills/domain-events-audit/SKILL.md) | Implicit business facts and reactions that differ between write paths |
-| [`aggregate-invariants-audit`](skills/aggregate-invariants-audit/SKILL.md) | Consistency owners, transitions and concurrency |
-| [`context-dependency-audit`](skills/context-dependency-audit/SKILL.md) | Trace cycles and access to private domain modules |
-| [`cross-surface-policy-audit`](skills/cross-surface-policy-audit/SKILL.md) | Compare permissions and outcomes across user-facing surfaces |
-| [`schema-responsibility-audit`](skills/schema-responsibility-audit/SKILL.md) | Schemas and facades that hold logic owned by services, reads or translators, and polymorphic relations without foreign keys |
-| [`presentation-boundary-audit`](skills/presentation-boundary-audit/SKILL.md) | Text, formatting and URLs built inside the domain instead of at the transport |
-| [`provider-signal-owner-audit`](skills/provider-signal-owner-audit/SKILL.md) | External provider signals parsed in more than one module |
-| [`rule-owner-audit`](skills/rule-owner-audit/SKILL.md) | Business rules, literal lists and figures decided in more than one place |
+| [`domain-language-audit`](skills/general/domain-language-audit/SKILL.md) | Synonyms, homonyms and code terms that differ from the business language |
+| [`context-map-audit`](skills/general/context-map-audit/SKILL.md) | Subdomain classes and the kind of relationship between contexts and providers |
+| [`domain-boundary-audit`](skills/general/domain-boundary-audit/SKILL.md) | Context cohesion and competing owners |
+| [`domain-contract-audit`](skills/general/domain-contract-audit/SKILL.md) | Public API contracts and leaked internals |
+| [`domain-events-audit`](skills/general/domain-events-audit/SKILL.md) | Implicit business facts and reactions that differ between write paths |
+| [`aggregate-invariants-audit`](skills/general/aggregate-invariants-audit/SKILL.md) | Consistency owners, transitions and concurrency |
+| [`cross-surface-policy-audit`](skills/general/cross-surface-policy-audit/SKILL.md) | Compare permissions and outcomes across user-facing surfaces |
+| [`provider-signal-owner-audit`](skills/general/provider-signal-owner-audit/SKILL.md) | External provider signals parsed in more than one module |
+| [`rule-owner-audit`](skills/general/rule-owner-audit/SKILL.md) | Business rules, literal lists and figures decided in more than one place |
 
-### Qualidade do código
+### Code quality
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`code-readability-audit`](skills/code-readability-audit/SKILL.md) | Misleading names, hidden effects, flags, call order and contradicting comments |
-| [`change-coupling-audit`](skills/change-coupling-audit/SKILL.md) | Files that change together, hotspots and expensive decisions in Git history |
-| [`duplication-audit`](skills/duplication-audit/SKILL.md) | Repeated code and business rules that can drift across consumers |
-| [`dead-code-audit`](skills/dead-code-audit/SKILL.md) | Unused exports, obsolete delegates and test-only APIs |
-| [`abstraction-audit`](skills/abstraction-audit/SKILL.md) | Missing shared concepts, oversized dependencies and narrow test doubles |
-| [`solid-audit`](skills/solid-audit/SKILL.md) | Assess SOLID principles in Elixir modules and workflows |
-| [`magic-literal-audit`](skills/magic-literal-audit/SKILL.md) | Magic strings and numbers, and closed sets kept as strings instead of atoms |
-| [`metaprogramming-audit`](skills/metaprogramming-audit/SKILL.md) | Review macros, guards and compile-time resources |
-| [`elixir-polymorphism-audit`](skills/elixir-polymorphism-audit/SKILL.md) | Choose protocols, behaviours or explicit clauses |
-| [`behavioral-contract-audit`](skills/behavioral-contract-audit/SKILL.md) | Compare observable guarantees of interchangeable adapters |
+| [`code-readability-audit`](skills/general/code-readability-audit/SKILL.md) | Misleading names, hidden effects, flags, call order and contradicting comments |
+| [`change-coupling-audit`](skills/general/change-coupling-audit/SKILL.md) | Files that change together, hotspots and expensive decisions in Git history |
 
-### Tipos e contratos
+### Data consistency
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`elixir-types-audit`](skills/elixir-types-audit/SKILL.md) | Check value objects, typespecs and opaque boundaries |
-| [`ecto-types-audit`](skills/ecto-types-audit/SKILL.md) | Verify Ecto cast, dump, load and equality contracts |
-| [`money-types-audit`](skills/money-types-audit/SKILL.md) | Trace amounts, currencies, signs and units in types |
-| [`invalid-states-audit`](skills/invalid-states-audit/SKILL.md) | Check constructors and impossible domain states |
-| [`atom-modeling-audit`](skills/atom-modeling-audit/SKILL.md) | Choose strings, closed atom types and Ecto enums |
-| [`atom-safety-audit`](skills/atom-safety-audit/SKILL.md) | Trace atom creation and validate external input |
-| [`error-contract-audit`](skills/error-contract-audit/SKILL.md) | Check error tuples, rollback and caller handling |
-| [`typespec-coverage-audit`](skills/typespec-coverage-audit/SKILL.md) | Find missing and removed public Elixir specs |
-| [`typespec-precision-audit`](skills/typespec-precision-audit/SKILL.md) | Replace vague contracts with verified domain shapes |
-| [`dialyzer-suppressions-audit`](skills/dialyzer-suppressions-audit/SKILL.md) | Review Dialyzer exclusions and stale warning filters |
-| [`compiler-inference-audit`](skills/compiler-inference-audit/SKILL.md) | Review compiler inference and unreachable clauses |
+| [`concurrency-audit`](skills/general/concurrency-audit/SKILL.md) | Lost updates, check-then-act races and duplicate work between concurrent actors |
+| [`idempotency-audit`](skills/general/idempotency-audit/SKILL.md) | Repeated commands, lost responses and duplicate durable effects across retries |
+| [`data-lifecycle-audit`](skills/general/data-lifecycle-audit/SKILL.md) | Reset, erasure, retention and delayed effects |
+| [`time-calendar-audit`](skills/general/time-calendar-audit/SKILL.md) | Clock reads, timezone, custom period and period boundary errors |
+| [`deploy-compatibility-audit`](skills/general/deploy-compatibility-audit/SKILL.md) | Old and new code running together during a rolling deploy, and rollback safety |
 
-### Consistência dos dados
+### Security
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`concurrency-audit`](skills/concurrency-audit/SKILL.md) | Lost updates, check-then-act races and duplicate work between concurrent actors |
-| [`idempotency-audit`](skills/idempotency-audit/SKILL.md) | Repeated commands, lost responses and duplicate durable effects across retries |
-| [`post-commit-effects-audit`](skills/post-commit-effects-audit/SKILL.md) | Side effects inside a transaction, before the commit, or lost after it |
-| [`data-lifecycle-audit`](skills/data-lifecycle-audit/SKILL.md) | Reset, erasure, retention and delayed effects |
-| [`time-calendar-audit`](skills/time-calendar-audit/SKILL.md) | Clock reads, timezone, custom period and period boundary errors |
-| [`deploy-compatibility-audit`](skills/deploy-compatibility-audit/SKILL.md) | Old and new code running together during a rolling deploy, and rollback safety |
+| [`authorization-scope-audit`](skills/general/authorization-scope-audit/SKILL.md) | Principal, tenant scope and operation permissions |
 
-### Segurança
+### Reliability and operations
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`authorization-scope-audit`](skills/authorization-scope-audit/SKILL.md) | Principal, tenant scope and operation permissions |
-| [`sensitive-data-audit`](skills/sensitive-data-audit/SKILL.md) | Trace secrets across inspection, logs and encoders |
+| [`external-call-resilience-audit`](skills/general/external-call-resilience-audit/SKILL.md) | Timeouts, retries, idempotency and user-visible failure of provider calls and webhooks |
+| [`operability-audit`](skills/general/operability-audit/SKILL.md) | Failures that leave no log, metric, alert or way to diagnose and repair |
 
-### Confiabilidade e operação
+### Database and reads
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`external-call-resilience-audit`](skills/external-call-resilience-audit/SKILL.md) | Timeouts, retries, idempotency and user-visible failure of provider calls and webhooks |
-| [`otp-reliability-audit`](skills/otp-reliability-audit/SKILL.md) | Check process ownership, timeouts and stale messages |
-| [`oban-runtime-audit`](skills/oban-runtime-audit/SKILL.md) | Compare job backlog, wait time, retries and run duration |
-| [`operability-audit`](skills/operability-audit/SKILL.md) | Failures that leave no log, metric, alert or way to diagnose and repair |
-| [`telemetry-cost-audit`](skills/telemetry-cost-audit/SKILL.md) | Measure handler overhead, series growth and exporter drains |
-
-### Banco e leituras
-
-| Skill | O que verifica |
-|---|---|
-| [`runtime-query-audit`](skills/runtime-query-audit/SKILL.md) | Measure SQL fan-out and repeated reads per operation |
-| [`query-plan-audit`](skills/query-plan-audit/SKILL.md) | Separate PostgreSQL planning, scans and execution costs |
-| [`query-budget-audit`](skills/query-budget-audit/SKILL.md) | Check SQL growth limits for requests and workers |
-| [`preload-audit`](skills/preload-audit/SKILL.md) | Trace Ecto association loads, per-row reads, join reuse and row multiplication |
-| [`graphql-overfetch-audit`](skills/graphql-overfetch-audit/SKILL.md) | Trace work for unselected Absinthe fields |
-| [`repeated-read-audit`](skills/repeated-read-audit/SKILL.md) | Equivalent reads and repeated work within a request, event or job |
-| [`multi-owner-read-audit`](skills/multi-owner-read-audit/SKILL.md) | Find reads repeated across the owners of one operation |
-| [`aggregate-batching-audit`](skills/aggregate-batching-audit/SKILL.md) | Batch aggregate totals across periods and categories |
-| [`incremental-computation-audit`](skills/incremental-computation-audit/SKILL.md) | Bound recomputation across windows, backfills and retries |
-| [`ecto-pool-audit`](skills/ecto-pool-audit/SKILL.md) | Separate Ecto checkout wait from database and decode time |
-| [`database-maintenance-audit`](skills/database-maintenance-audit/SKILL.md) | Inspect pruning, retention and database maintenance costs |
+| [`repeated-read-audit`](skills/general/repeated-read-audit/SKILL.md) | Equivalent reads and repeated work within a request, event or job |
+| [`multi-owner-read-audit`](skills/general/multi-owner-read-audit/SKILL.md) | Find reads repeated across the owners of one operation |
+| [`aggregate-batching-audit`](skills/general/aggregate-batching-audit/SKILL.md) | Batch aggregate totals across periods and categories |
+| [`incremental-computation-audit`](skills/general/incremental-computation-audit/SKILL.md) | Bound recomputation across windows, backfills and retries |
 
 ### Performance
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`production-performance-audit`](skills/production-performance-audit/SKILL.md) | Rank production costs and compare deployed versions |
-| [`runtime-regression-audit`](skills/runtime-regression-audit/SKILL.md) | Compare runtime budgets and outputs on matched inputs |
-| [`beam-performance-audit`](skills/beam-performance-audit/SKILL.md) | Measure copies, retained binaries and repeated work |
-| [`process-pressure-audit`](skills/process-pressure-audit/SKILL.md) | Measure BEAM queue pressure and active process work |
-| [`memory-retention-audit`](skills/memory-retention-audit/SKILL.md) | Trace memory growth to process, ETS and cache lifetimes |
-| [`cache-efficiency-audit`](skills/cache-efficiency-audit/SKILL.md) | Measure misses, expiry, invalidation and duplicate loads |
-| [`serialization-audit`](skills/serialization-audit/SKILL.md) | Measure encoded payload sizes and serialization costs |
-| [`application-startup-audit`](skills/application-startup-audit/SKILL.md) | Separate compilation, application boot and readiness |
-| [`compile-dependency-audit`](skills/compile-dependency-audit/SKILL.md) | Measure xref edges and compilation fan-out |
+| [`production-performance-audit`](skills/general/production-performance-audit/SKILL.md) | Rank production costs and compare deployed versions |
 
 ### Interface
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`liveview-component-audit`](skills/liveview-component-audit/SKILL.md) | LiveView components, reusable control ownership, Storybook coverage and UI contracts |
-| [`liveview-runtime-audit`](skills/liveview-runtime-audit/SKILL.md) | Measure connected LiveView events and process lifetime |
-| [`page-accessibility-audit`](skills/page-accessibility-audit/SKILL.md) | Keyboard, focus, accessible names, contrast and motion across a whole page |
-| [`i18n-completeness-audit`](skills/i18n-completeness-audit/SKILL.md) | Hard-coded copy, empty translations and locale-unsafe formatting across surfaces |
+| [`page-accessibility-audit`](skills/general/page-accessibility-audit/SKILL.md) | Keyboard, focus, accessible names, contrast and motion across a whole page |
 
-### Testes
+### Tests
 
-| Skill | O que verifica |
+| Skill | What it checks |
 |---|---|
-| [`mutation-coverage-audit`](skills/mutation-coverage-audit/SKILL.md) | Find surviving mutants and missing owner test paths |
-| [`property-testing-audit`](skills/property-testing-audit/SKILL.md) | Test domain invariants with bounded StreamData inputs |
+| [`mutation-coverage-audit`](skills/general/mutation-coverage-audit/SKILL.md) | Find surviving mutants and missing owner test paths |
 
-### Texto para agentes
+### Orchestration
 
-| Skill | O que verifica |
+| Skill | What it does |
 |---|---|
-| [`agent-text-audit`](skills/agent-text-audit/SKILL.md) | Agent instructions that cost context without changing behavior |
+| [`audit-tree`](skills/general/audit-tree/SKILL.md) | Run a selection of audits in parallel, with optional implementation |
+
+## Elixir
+
+### Architecture and DDD
+
+| Skill | What it checks |
+|---|---|
+| [`context-dependency-audit`](skills/elixir/context-dependency-audit/SKILL.md) | Trace cycles and access to private domain modules |
+| [`schema-responsibility-audit`](skills/elixir/schema-responsibility-audit/SKILL.md) | Schemas and facades that hold logic owned by services, reads or translators, and polymorphic relations without foreign keys |
+| [`presentation-boundary-audit`](skills/elixir/presentation-boundary-audit/SKILL.md) | Text, formatting and URLs built inside the domain instead of at the transport |
+
+### Code quality
+
+| Skill | What it checks |
+|---|---|
+| [`duplication-audit`](skills/elixir/duplication-audit/SKILL.md) | Repeated code and business rules that can drift across consumers |
+| [`dead-code-audit`](skills/elixir/dead-code-audit/SKILL.md) | Unused exports, obsolete delegates and test-only APIs |
+| [`abstraction-audit`](skills/elixir/abstraction-audit/SKILL.md) | Missing shared concepts, oversized dependencies and narrow test doubles |
+| [`solid-audit`](skills/elixir/solid-audit/SKILL.md) | Assess SOLID principles in Elixir modules and workflows |
+| [`magic-literal-audit`](skills/elixir/magic-literal-audit/SKILL.md) | Magic strings and numbers, and closed sets kept as strings instead of atoms |
+| [`metaprogramming-audit`](skills/elixir/metaprogramming-audit/SKILL.md) | Review macros, guards and compile-time resources |
+| [`elixir-polymorphism-audit`](skills/elixir/elixir-polymorphism-audit/SKILL.md) | Choose protocols, behaviours or explicit clauses |
+| [`behavioral-contract-audit`](skills/elixir/behavioral-contract-audit/SKILL.md) | Compare observable guarantees of interchangeable adapters |
+
+### Types and contracts
+
+| Skill | What it checks |
+|---|---|
+| [`elixir-types-audit`](skills/elixir/elixir-types-audit/SKILL.md) | Check value objects, typespecs and opaque boundaries |
+| [`ecto-types-audit`](skills/elixir/ecto-types-audit/SKILL.md) | Verify Ecto cast, dump, load and equality contracts |
+| [`money-types-audit`](skills/elixir/money-types-audit/SKILL.md) | Trace amounts, currencies, signs and units in types |
+| [`invalid-states-audit`](skills/elixir/invalid-states-audit/SKILL.md) | Check constructors and impossible domain states |
+| [`atom-modeling-audit`](skills/elixir/atom-modeling-audit/SKILL.md) | Choose strings, closed atom types and Ecto enums |
+| [`atom-safety-audit`](skills/elixir/atom-safety-audit/SKILL.md) | Trace atom creation and validate external input |
+| [`error-contract-audit`](skills/elixir/error-contract-audit/SKILL.md) | Check error tuples, rollback and caller handling |
+| [`typespec-coverage-audit`](skills/elixir/typespec-coverage-audit/SKILL.md) | Find missing and removed public Elixir specs |
+| [`typespec-precision-audit`](skills/elixir/typespec-precision-audit/SKILL.md) | Replace vague contracts with verified domain shapes |
+| [`dialyzer-suppressions-audit`](skills/elixir/dialyzer-suppressions-audit/SKILL.md) | Review Dialyzer exclusions and stale warning filters |
+| [`compiler-inference-audit`](skills/elixir/compiler-inference-audit/SKILL.md) | Review compiler inference and unreachable clauses |
+
+### Data consistency
+
+| Skill | What it checks |
+|---|---|
+| [`post-commit-effects-audit`](skills/elixir/post-commit-effects-audit/SKILL.md) | Side effects inside a transaction, before the commit, or lost after it |
+
+### Security
+
+| Skill | What it checks |
+|---|---|
+| [`sensitive-data-audit`](skills/elixir/sensitive-data-audit/SKILL.md) | Trace secrets across inspection, logs and encoders |
+
+### Reliability and operations
+
+| Skill | What it checks |
+|---|---|
+| [`otp-reliability-audit`](skills/elixir/otp-reliability-audit/SKILL.md) | Check process ownership, timeouts and stale messages |
+| [`oban-runtime-audit`](skills/elixir/oban-runtime-audit/SKILL.md) | Compare job backlog, wait time, retries and run duration |
+| [`telemetry-cost-audit`](skills/elixir/telemetry-cost-audit/SKILL.md) | Measure handler overhead, series growth and exporter drains |
+
+### Database and reads
+
+| Skill | What it checks |
+|---|---|
+| [`runtime-query-audit`](skills/elixir/runtime-query-audit/SKILL.md) | Measure SQL fan-out and repeated reads per operation |
+| [`query-plan-audit`](skills/elixir/query-plan-audit/SKILL.md) | Separate PostgreSQL planning, scans and execution costs |
+| [`query-budget-audit`](skills/elixir/query-budget-audit/SKILL.md) | Check SQL growth limits for requests and workers |
+| [`preload-audit`](skills/elixir/preload-audit/SKILL.md) | Trace Ecto association loads, per-row reads, join reuse and row multiplication |
+| [`graphql-overfetch-audit`](skills/elixir/graphql-overfetch-audit/SKILL.md) | Trace work for unselected Absinthe fields |
+| [`ecto-pool-audit`](skills/elixir/ecto-pool-audit/SKILL.md) | Separate Ecto checkout wait from database and decode time |
+| [`database-maintenance-audit`](skills/elixir/database-maintenance-audit/SKILL.md) | Inspect pruning, retention and database maintenance costs |
+
+### Performance
+
+| Skill | What it checks |
+|---|---|
+| [`runtime-regression-audit`](skills/elixir/runtime-regression-audit/SKILL.md) | Compare runtime budgets and outputs on matched inputs |
+| [`beam-performance-audit`](skills/elixir/beam-performance-audit/SKILL.md) | Measure copies, retained binaries and repeated work |
+| [`process-pressure-audit`](skills/elixir/process-pressure-audit/SKILL.md) | Measure BEAM queue pressure and active process work |
+| [`memory-retention-audit`](skills/elixir/memory-retention-audit/SKILL.md) | Trace memory growth to process, ETS and cache lifetimes |
+| [`cache-efficiency-audit`](skills/elixir/cache-efficiency-audit/SKILL.md) | Measure misses, expiry, invalidation and duplicate loads |
+| [`serialization-audit`](skills/elixir/serialization-audit/SKILL.md) | Measure encoded payload sizes and serialization costs |
+| [`application-startup-audit`](skills/elixir/application-startup-audit/SKILL.md) | Separate compilation, application boot and readiness |
+| [`compile-dependency-audit`](skills/elixir/compile-dependency-audit/SKILL.md) | Measure xref edges and compilation fan-out |
+
+### Interface
+
+| Skill | What it checks |
+|---|---|
+| [`liveview-component-audit`](skills/elixir/liveview-component-audit/SKILL.md) | LiveView components, reusable control ownership, Storybook coverage and UI contracts |
+| [`liveview-runtime-audit`](skills/elixir/liveview-runtime-audit/SKILL.md) | Measure connected LiveView events and process lifetime |
+| [`i18n-completeness-audit`](skills/elixir/i18n-completeness-audit/SKILL.md) | Hard-coded copy, empty translations and locale-unsafe formatting across surfaces |
+
+### Tests
+
+| Skill | What it checks |
+|---|---|
+| [`property-testing-audit`](skills/elixir/property-testing-audit/SKILL.md) | Test domain invariants with bounded StreamData inputs |
+
+### Text for agents
+
+| Skill | What it checks |
+|---|---|
+| [`agent-text-audit`](skills/elixir/agent-text-audit/SKILL.md) | Agent instructions that cost context without changing behavior |
