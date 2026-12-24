@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Text Audit"
+  short_description: "Find agent instructions that cost context without effect"
+  default_prompt: "Use $agent-text-audit to review the agent instructions in this repository."

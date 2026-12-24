@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repository and Query Migration"
+  short_description: "Move Ecto access into Queries and Repository modules"
+  default_prompt: "Use $repository-query-migration to move this Ecto access into scoped Queries and Repository modules."

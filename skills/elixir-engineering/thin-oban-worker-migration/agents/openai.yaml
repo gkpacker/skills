@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thin Oban Worker Migration"
+  short_description: "Move worker business logic into the domain"
+  default_prompt: "Use $thin-oban-worker-migration to move this worker workflow into a domain function."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Form Module Migration"
+  short_description: "Move LiveView form logic into its own module"
+  default_prompt: "Use $form-module-migration to move this form into its own module, with tests."
