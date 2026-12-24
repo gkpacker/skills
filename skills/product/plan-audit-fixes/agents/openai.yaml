@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Audit Fixes"
+  short_description: "Turn audit findings into a short, ordered set of tickets"
+  default_prompt: "Use $plan-audit-fixes to turn the latest audit findings into tickets, without duplicating existing work."

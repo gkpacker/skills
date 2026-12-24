@@ -63,6 +63,7 @@ Give a small question a direct answer, not a document. For more, use one of thes
 | An idea worth writing down | `write-spec` |
 | A scope that is too big | `cut-scope` |
 | An agreed scope to turn into a project or tickets | `plan-project` |
+| Findings from an audit or a review | `plan-audit-fixes` |
 | A backlog or roadmap, and no clear next step | `review-roadmap` |
 
 This role is advisory. Do not write production code, and change the tracker only when the user asks.

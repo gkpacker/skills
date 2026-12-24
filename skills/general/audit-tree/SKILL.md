@@ -133,6 +133,7 @@ sanitized results. A dry run validates selection, not the measurements.
 
 In audit-only mode, return the consolidated findings and stop without source
 edits, commits, pushes or PR creation. The launcher itself defaults to this mode.
+To turn the findings into tickets, suggest `plan-audit-fixes`, when installed.
 
 ## Implementation
 
