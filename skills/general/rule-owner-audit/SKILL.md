@@ -49,6 +49,5 @@ Reject an owner that takes a caller flag to serve two concepts, and a
 Rank money figures and access decisions first. Report the owner, each site
 with its verdict, the reachable counterexample, the migration unit, the tests
 to keep, and the entry to add to the owner list. Hand transport copies of a
-whole workflow to `entrypoint-centralization-audit`, when installed, and
-matching code blocks with no rule behind them to a duplication review
-(`duplication-audit` in an Elixir project).
+whole workflow to [entrypoint-centralization-audit](../entrypoint-centralization-audit/SKILL.md) and
+matching code blocks with no rule behind them to `duplication-audit`.

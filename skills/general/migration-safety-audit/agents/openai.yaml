@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migration Safety Audit"
+  short_description: "Assess migration locks, rewrites and backfill risk"
+  default_prompt: "Use $migration-safety-audit to assess migration locks, rewrites and backfill risk and report the evidence."

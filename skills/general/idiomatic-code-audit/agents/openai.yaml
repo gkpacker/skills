@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idiomatic Code Audit"
+  short_description: "Check usage against language and project idioms"
+  default_prompt: "Use $idiomatic-code-audit to check usage against language and project idioms and report the evidence."

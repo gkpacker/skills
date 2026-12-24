@@ -32,4 +32,4 @@ python3 <skill-dir>/scripts/rank_operations.py < window.json
 
 The tool rejects duplicate labels and unexpected fields. It cannot verify sampling or deployment identity. Run it separately on each window. Compare matching labels and flag newly seen or missing groups separately.
 
-Report the matched windows and versions, observed ranks and deltas, sample caveats, affected code owner and smallest follow-up. Separate verified changes from hypotheses. In an Elixir project, use `runtime-query-audit` for local reproduction and `query-budget-audit` for a regression guard.
+Report the matched windows and versions, observed ranks and deltas, sample caveats, affected code owner and smallest follow-up. Separate verified changes from hypotheses. Use `runtime-query-audit` for local reproduction and `query-budget-audit` for a regression guard.

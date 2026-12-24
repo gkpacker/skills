@@ -1,4 +1,0 @@
-interface:
-  display_name: "Preload Audit"
-  short_description: "Audit Ecto preloads, association joins and N+1 reads"
-  default_prompt: "Use $preload-audit to review Ecto association loads and verify query counts and result parity."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Audit"
+  short_description: "Map business behavior to meaningful assertions"
+  default_prompt: "Use $test-audit to map business behavior to meaningful assertions and report the evidence."

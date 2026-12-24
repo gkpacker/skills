@@ -44,7 +44,8 @@ operations, orchestration skills and recursive optimization campaigns.
 Migration/authoring skills run in assessment mode during discovery.
 
 `--skills` also takes a group: `general` for any stack, `elixir` for Elixir and
-Phoenix. Outside an Elixir project, select `general`: the default is every group.
+Phoenix specifics only. Use `general` outside Elixir and `all` (the default) for
+both groups. Skip inapplicable technologies and record why in the report.
 
 The full set, or a group, skips a skill that is not installed and lists it in `not_installed`
 in the manifest; report those lenses as not audited. A repository's own copy of a
@@ -126,7 +127,7 @@ before moving callers. Do not hide an oversized facade behind more delegates.
 For tests, preserve independent proof; similarity alone does not permit deletion.
 
 For local runtime evidence, the coordinator follows the measurement protocol of
-`runtime-regression-audit` (Elixir) or the project's own.
+`runtime-regression-audit` or the project's own.
 Share one verified server, serialize measurements and give auditors only
 sanitized results. A dry run validates selection, not the measurements.
 

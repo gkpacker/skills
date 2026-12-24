@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Concurrency Audit"
+  short_description: "Check Task lifetimes, limits and failure handling"
+  default_prompt: "Use $task-concurrency-audit to check Task lifetimes, limits and failure handling and report the evidence."

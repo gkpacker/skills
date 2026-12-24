@@ -1,0 +1,4 @@
+interface:
+  display_name: "Primitive Obsession Audit"
+  short_description: "Identify primitives that erase domain distinctions"
+  default_prompt: "Use $primitive-obsession-audit to identify primitives that erase domain distinctions and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Performance Audit"
+  short_description: "Attribute suite time to setup, work and waiting"
+  default_prompt: "Use $test-performance-audit to attribute suite time to setup, work and waiting and report the evidence."

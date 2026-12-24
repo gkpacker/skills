@@ -1,0 +1,4 @@
+interface:
+  display_name: "Duplication Audit"
+  short_description: "Find copied code and repeated business rules"
+  default_prompt: "Use $duplication-audit to locate repeated code, compare contracts and rank safe opportunities to share a rule."

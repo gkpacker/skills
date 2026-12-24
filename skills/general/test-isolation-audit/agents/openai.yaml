@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Isolation Audit"
+  short_description: "Trace state leaks and order-dependent tests"
+  default_prompt: "Use $test-isolation-audit to trace state leaks and order-dependent tests and report the evidence."

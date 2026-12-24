@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Integrity Audit"
+  short_description: "Verify constraints across all write paths"
+  default_prompt: "Use $database-integrity-audit to verify constraints across all write paths and report the evidence."

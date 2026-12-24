@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Debt Audit"
+  short_description: "Prioritize workarounds by ongoing cost and risk"
+  default_prompt: "Use $technical-debt-audit to prioritize workarounds by ongoing cost and risk and report the evidence."

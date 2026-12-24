@@ -1,0 +1,4 @@
+interface:
+  display_name: "Metaprogramming Audit"
+  short_description: "Review macros, code generation and build inputs"
+  default_prompt: "Use $metaprogramming-audit to review macros, code generation and build inputs and report evidence."

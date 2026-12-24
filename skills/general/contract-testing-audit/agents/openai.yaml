@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contract Testing Audit"
+  short_description: "Check consumer expectations against provider behavior"
+  default_prompt: "Use $contract-testing-audit to check consumer expectations against provider behavior and report the evidence."

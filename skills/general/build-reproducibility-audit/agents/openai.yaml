@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Reproducibility Audit"
+  short_description: "Trace build variance to missing or unstable inputs"
+  default_prompt: "Use $build-reproducibility-audit to trace build variance to missing or unstable inputs and report the evidence."

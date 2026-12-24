@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mocking Audit"
+  short_description: "Check test doubles against real collaborator behavior"
+  default_prompt: "Use $mocking-audit to check test doubles against real collaborator behavior and report the evidence."

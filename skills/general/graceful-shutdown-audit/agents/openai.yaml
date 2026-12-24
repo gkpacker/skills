@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graceful Shutdown Audit"
+  short_description: "Verify drain order and interrupted work recovery"
+  default_prompt: "Use $graceful-shutdown-audit to verify drain order and interrupted work recovery and report the evidence."

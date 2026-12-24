@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Compatibility Audit"
+  short_description: "Detect breaking changes for existing API clients"
+  default_prompt: "Use $api-compatibility-audit to detect breaking changes for existing API clients and report the evidence."

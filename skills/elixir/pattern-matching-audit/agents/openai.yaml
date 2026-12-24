@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pattern Matching Audit"
+  short_description: "Review Elixir match coverage and clause ordering"
+  default_prompt: "Use $pattern-matching-audit to review Elixir match coverage and clause ordering and report the evidence."

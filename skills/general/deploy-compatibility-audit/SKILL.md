@@ -43,4 +43,4 @@ split it.
 Prove a job or message crossing with a test that passes the old shape to the
 new code. Report each crossing, the unsafe interleaving, the release order
 (one PR per step), and what must wait for a later release. Hand lock and
-timeout risk of the migration itself to the project's migration safety rules.
+timeout risk of the migration itself to [migration-safety-audit](../migration-safety-audit/SKILL.md).

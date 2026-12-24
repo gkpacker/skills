@@ -24,7 +24,7 @@ Trace hidden defaults too. Compare the effective inputs and outputs before
 suggesting reuse. A shorter window can miss rows that a longer one covers.
 A reread after a lock or mutation can be required for correctness.
 
-For local evidence, capture the queries of one execution (in an Elixir project, with the query probe of `runtime-query-audit`; in an audit tree, request it from the coordinator). Keep exact repeats separate from reads with the same SQL shape and different parameters.
+For local evidence, capture the queries of one execution (see `runtime-query-audit` or request measurements from the audit tree coordinator). Keep exact repeats separate from reads with the same SQL shape and different parameters.
 
 ## Propose and prove
 
@@ -42,6 +42,5 @@ For local evidence, capture the queries of one execution (in an Elixir project, 
 
 Return the call tree, equivalence table, reusable boundary and proof. Label
 static duplicate paths, measured query counts and measured latency separately.
-Route database plan issues to a query plan review (`query-plan-audit` in an
-Elixir project) and differing business meaning to
+Route database plan issues to `query-plan-audit` and differing business meaning to
 [rule-owner-audit](../rule-owner-audit/SKILL.md).

@@ -50,5 +50,5 @@ or a sleep, unless the project has its own harness for real concurrency.
 Rank charges, limits, balances and invites first. Report the two actors, the
 breaking order, the user-visible result, the atomic statement that fixes it,
 and its test. Hand aggregate rules to
-[aggregate-invariants-audit](../aggregate-invariants-audit/SKILL.md). In an Elixir project, hand effects
-around the commit to `post-commit-effects-audit` and queue limits to `oban-runtime-audit`.
+[aggregate-invariants-audit](../aggregate-invariants-audit/SKILL.md). Hand effects
+around the commit to `post-commit-effects-audit` and Oban queue limits to `oban-runtime-audit`.

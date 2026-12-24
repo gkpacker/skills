@@ -39,5 +39,5 @@ one repeat of a write. Do not call a real provider.
 Rank money movement and message sending first, then request-path reads.
 Report each call with its timeout, retry owner, idempotency key, failure
 kinds, user-visible result and the missing test. Hand repeated writes to
-[idempotency-audit](../idempotency-audit/SKILL.md). In an Elixir project, hand adapter contract differences to
-`behavioral-contract-audit`, error tuples to `error-contract-audit`, and job behavior to `oban-runtime-audit`.
+[idempotency-audit](../idempotency-audit/SKILL.md). Hand adapter contract differences to
+`behavioral-contract-audit`, error handling to `error-contract-audit`, and Oban job behavior to `oban-runtime-audit`.

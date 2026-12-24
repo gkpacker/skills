@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cognitive Complexity Audit"
+  short_description: "Trace nested decisions and difficult control flow"
+  default_prompt: "Use $cognitive-complexity-audit to trace nested decisions and difficult control flow and report the evidence."

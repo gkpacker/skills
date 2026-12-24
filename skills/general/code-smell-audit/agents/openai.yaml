@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Smell Audit"
+  short_description: "Diagnose misplaced behavior and coupled changes"
+  default_prompt: "Use $code-smell-audit to diagnose misplaced behavior and coupled changes and report the evidence."

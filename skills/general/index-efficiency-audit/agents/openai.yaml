@@ -1,0 +1,4 @@
+interface:
+  display_name: "Index Efficiency Audit"
+  short_description: "Assess redundant indexes and their write costs"
+  default_prompt: "Use $index-efficiency-audit to assess redundant indexes and their write costs and report the evidence."

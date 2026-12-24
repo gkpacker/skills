@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resource Lifecycle Audit"
+  short_description: "Trace acquisition and cleanup on every exit path"
+  default_prompt: "Use $resource-lifecycle-audit to trace acquisition and cleanup on every exit path and report the evidence."

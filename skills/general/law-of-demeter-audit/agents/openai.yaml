@@ -1,0 +1,4 @@
+interface:
+  display_name: "Law of Demeter Audit"
+  short_description: "Find callers coupled to distant object internals"
+  default_prompt: "Use $law-of-demeter-audit to find callers coupled to distant object internals and report the evidence."

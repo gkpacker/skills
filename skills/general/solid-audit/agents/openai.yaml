@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOLID Audit"
+  short_description: "Assess SOLID principles in modules, classes and workflows"
+  default_prompt: "Use $solid-audit to assess SOLID principles in modules, classes and workflows and report evidence."

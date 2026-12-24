@@ -19,6 +19,32 @@ SPEC.loader.exec_module(launch)
 
 
 class EngineeringCatalogTest(unittest.TestCase):
+    def test_group_plans_match_documented_skills_and_their_entrypoints(self):
+        catalog = json.loads((launch.SKILL / "references/audits.json").read_text())
+        skills = launch.SKILL.parent.parent
+        readme = (skills.parent / "README.md").read_text()
+        for group, audits in catalog.items():
+            with self.subTest(group=group):
+                args = launch.parser().parse_args(["--skills", group])
+                plan = launch.build_plan(args, catalog)
+                self.assertEqual(plan["not_installed"], [])
+                self.assertCountEqual([item["name"] for item in plan["skills"]], audits.keys())
+                for item in plan["skills"]:
+                    name = item["name"]
+                    entry = skills / group / name / "SKILL.md"
+                    self.assertEqual(Path(item["path"]), entry)
+                    header = entry.read_text().split("---", 2)[1].splitlines()
+                    self.assertIn(f"name: {name}", header)
+                    self.assertEqual(readme.count(f"](skills/{group}/{name}/SKILL.md)"), 1)
+
+    def test_cross_group_selection_keeps_distinct_specialists_once(self):
+        catalog = json.loads((launch.SKILL / "references/audits.json").read_text())
+        names = ["test-audit", "test-isolation-audit", "ecto-sandbox-audit", "oban-worker-audit"]
+        args = launch.parser().parse_args(["--skills", ",".join(names + ["test-audit"])])
+        plan = launch.build_plan(args, catalog)
+        self.assertEqual([item["name"] for item in plan["skills"]], names)
+        self.assertEqual(plan["mode"], "audit-only")
+
     def test_every_audit_in_the_plugin_is_in_the_catalog_and_resolves(self):
         catalog = json.loads((launch.SKILL / "references/audits.json").read_text())
         shipped = set()
@@ -26,10 +52,20 @@ class EngineeringCatalogTest(unittest.TestCase):
             folder = launch.SKILL.parent.parent / group
             names = {path.parent.name for path in folder.glob("*-audit/SKILL.md")}
             self.assertEqual(names, audits.keys())
+            self.assertTrue(shipped.isdisjoint(names))
             shipped |= names
         plan = launch.build_plan(launch.parser().parse_args([]), catalog)
         self.assertEqual(plan["mode"], "audit-only")
         self.assertLessEqual(shipped, {skill["name"] for skill in plan["skills"]})
+
+    def test_general_selection_includes_cross_language_reviews_without_elixir(self):
+        catalog = json.loads((launch.SKILL / "references/audits.json").read_text())
+        args = launch.parser().parse_args(["--skills", "general"])
+        plan = launch.build_plan(args, catalog)
+        selected = {skill["name"] for skill in plan["skills"]}
+        self.assertEqual(plan["not_installed"], [])
+        self.assertTrue({"solid-audit", "duplication-audit", "magic-literal-audit"} <= selected)
+        self.assertTrue(selected.isdisjoint({"ecto-types-audit", "liveview-runtime-audit", "oban-runtime-audit"}))
 
 
 class LaunchTest(unittest.TestCase):

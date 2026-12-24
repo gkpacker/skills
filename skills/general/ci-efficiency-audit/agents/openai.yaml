@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI Efficiency Audit"
+  short_description: "Find wasted CI work and delays on the critical path"
+  default_prompt: "Use $ci-efficiency-audit to find wasted CI work and delays on the critical path and report the evidence."

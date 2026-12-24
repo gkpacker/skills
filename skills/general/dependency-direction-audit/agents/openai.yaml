@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Direction Audit"
+  short_description: "Trace policy dependencies on concrete infrastructure"
+  default_prompt: "Use $dependency-direction-audit to trace policy dependencies on concrete infrastructure and report the evidence."

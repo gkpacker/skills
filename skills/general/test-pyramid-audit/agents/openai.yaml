@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Pyramid Audit"
+  short_description: "Review coverage distribution across test layers"
+  default_prompt: "Use $test-pyramid-audit to review coverage distribution across test layers and report the evidence."

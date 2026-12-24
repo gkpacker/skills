@@ -1,4 +1,0 @@
-interface:
-  display_name: "Compile Dependencies Audit"
-  short_description: "Measure xref edges and compilation fan-out"
-  default_prompt: "Use $compile-dependency-audit to measure xref edges and compilation fan-out and report evidence and regression coverage."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LiveView Assigns Audit"
+  short_description: "Check assign ownership and HEEx change tracking"
+  default_prompt: "Use $liveview-assigns-audit to check assign ownership and HEEx change tracking and report the evidence."
