@@ -1,5 +1,7 @@
 # Skills
 
+Audit, product and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
+
 124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
