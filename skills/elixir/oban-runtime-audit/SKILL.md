@@ -5,7 +5,7 @@ description: Review Oban queue latency, orphan candidates, retries, throughput a
 
 # Oban Runtime Audit
 
-Read AGENTS.md, CLAUDE.md and the applicable rules. Follow the [measurement protocol](../runtime-regression-audit/SKILL.md). Default to a report. Edit only with implementation authority.
+Read AGENTS.md, CLAUDE.md and the applicable rules. Follow the measurement protocol in `runtime-regression-audit`. Default to a report. Edit only with implementation authority.
 
 Query the verified development database (Tidewave `execute_sql_query` when the project has it, otherwise IEx). Keep the history window explicit. Inspect all overdue states separately so old rows cannot disappear from a recent throughput report.
 

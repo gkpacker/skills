@@ -36,7 +36,7 @@ In an Elixir project, use the search commands in [references/elixir.md](referenc
 
 Do not add a log to every branch. One signal per failure, at the place that
 knows the outcome. Check its cost before adding a high-volume
-metric (`telemetry-cost-audit` in an Elixir project). Follow the project's privacy and analytics rules.
+metric (`telemetry-cost-audit`). Follow the project's privacy and analytics rules.
 
 Rank money movement, data sync, and messages to users first. Report each
 failure path with its current signal, what an operator sees, the missing signal

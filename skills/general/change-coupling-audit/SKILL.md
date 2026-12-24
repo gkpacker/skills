@@ -55,4 +55,4 @@ Report only where a cheap seam now prevents a costly change with a plausible tri
 
 ## Report
 
-Window, commits read and skipped, then findings, defects first and the others by yearly cost: evidence commits, the shared decision, its proposed owner, the files a typical change would stop touching, and the check that proves it. Hand duplicated decisions to `rule-owner-audit` and context splits to `domain-boundary-audit`. In an Elixir project, hand large modules to `schema-responsibility-audit` and context cycles to `context-dependency-audit`.
+Window, commits read and skipped, then findings, defects first and the others by yearly cost: evidence commits, the shared decision, its proposed owner, the files a typical change would stop touching, and the check that proves it. Hand duplicated decisions to `rule-owner-audit` and context splits to `domain-boundary-audit`. Hand large modules to `schema-responsibility-audit` and context cycles to `context-dependency-audit`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compile Dependencies Audit"
+  short_description: "Trace build dependencies and incremental rebuilds"
+  default_prompt: "Use $compile-dependency-audit to trace build dependencies and incremental rebuilds and report evidence."

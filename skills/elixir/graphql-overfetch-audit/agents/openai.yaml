@@ -1,4 +1,0 @@
-interface:
-  display_name: "GraphQL Overfetch Audit"
-  short_description: "Trace work for unselected Absinthe fields"
-  default_prompt: "Use $graphql-overfetch-audit to trace work for unselected Absinthe fields and report evidence."

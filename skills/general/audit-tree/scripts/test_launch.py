@@ -26,10 +26,20 @@ class EngineeringCatalogTest(unittest.TestCase):
             folder = launch.SKILL.parent.parent / group
             names = {path.parent.name for path in folder.glob("*-audit/SKILL.md")}
             self.assertEqual(names, audits.keys())
+            self.assertTrue(shipped.isdisjoint(names))
             shipped |= names
         plan = launch.build_plan(launch.parser().parse_args([]), catalog)
         self.assertEqual(plan["mode"], "audit-only")
         self.assertLessEqual(shipped, {skill["name"] for skill in plan["skills"]})
+
+    def test_general_selection_includes_cross_language_reviews_without_elixir(self):
+        catalog = json.loads((launch.SKILL / "references/audits.json").read_text())
+        args = launch.parser().parse_args(["--skills", "general"])
+        plan = launch.build_plan(args, catalog)
+        selected = {skill["name"] for skill in plan["skills"]}
+        self.assertEqual(plan["not_installed"], [])
+        self.assertTrue({"solid-audit", "duplication-audit", "magic-literal-audit"} <= selected)
+        self.assertTrue(selected.isdisjoint({"ecto-types-audit", "liveview-runtime-audit", "oban-runtime-audit"}))
 
 
 class LaunchTest(unittest.TestCase):

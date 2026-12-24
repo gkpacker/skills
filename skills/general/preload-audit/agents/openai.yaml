@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preload Audit"
+  short_description: "Trace ORM association loads, joins and N+1 reads"
+  default_prompt: "Use $preload-audit to trace ORM association loads, joins and N+1 reads and report evidence."

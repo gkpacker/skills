@@ -1,0 +1,4 @@
+interface:
+  display_name: "Property Testing Audit"
+  short_description: "Test domain invariants with bounded generated inputs"
+  default_prompt: "Use $property-testing-audit to test domain invariants with bounded generated inputs and report evidence."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Property Testing Audit"
-  short_description: "Test domain invariants with bounded StreamData inputs"
-  default_prompt: "Use $property-testing-audit to test domain invariants with bounded StreamData inputs and report evidence and regression coverage."

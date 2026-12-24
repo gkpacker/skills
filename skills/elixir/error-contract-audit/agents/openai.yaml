@@ -1,4 +1,0 @@
-interface:
-  display_name: "Error Contracts Audit"
-  short_description: "Check error tuples, rollback and caller handling"
-  default_prompt: "Use $error-contract-audit to check error tuples, rollback and caller handling and report evidence and regression coverage."
