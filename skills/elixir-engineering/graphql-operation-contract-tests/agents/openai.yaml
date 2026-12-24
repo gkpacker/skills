@@ -1,0 +1,4 @@
+interface:
+  display_name: "GraphQL Operation Contract Tests"
+  short_description: "Test canonical app-shaped GraphQL operations"
+  default_prompt: "Use $graphql-operation-contract-tests to replace ad hoc GraphQL test documents with one canonical operation fixture."

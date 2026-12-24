@@ -1,11 +1,11 @@
 {
   "name": "gkpacker-skills",
   "owner": { "name": "Gabriel Packer" },
-  "metadata": { "description": "Audit skills for software projects, general and Elixir, and product management skills" },
+  "metadata": { "description": "Audit skills for software projects, general and Elixir, plus Elixir engineering and product management skills" },
   "plugins": [
     {
       "name": "general-code-audit",
-      "description": "Code audits for any stack, and audit-tree to run many in parallel",
+      "description": "Code audits for any stack, audit-tree to run many in parallel, and install-code-rules",
       "source": "./",
       "strict": false,
       "skills": ["./skills/general"]
@@ -16,6 +16,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/elixir"]
+    },
+    {
+      "name": "elixir-engineering",
+      "description": "Write Elixir tests, Ecto queries and data scripts, and speed up an ExUnit suite",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/elixir-engineering"]
     },
     {
       "name": "product-management",

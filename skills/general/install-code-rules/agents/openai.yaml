@@ -1,0 +1,4 @@
+interface:
+  display_name: "Install Code Rules"
+  short_description: "Write path-scoped code rules that fit this repository"
+  default_prompt: "Use $install-code-rules to study this repository and write the few path-scoped rules it needs."

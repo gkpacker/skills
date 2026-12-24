@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Elixir Tests"
+  short_description: "Design focused, durable ExUnit tests"
+  default_prompt: "Use $design-elixir-tests to design focused tests for this Elixir change."
