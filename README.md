@@ -4,7 +4,7 @@ Audit, product and engineering skills for coding agents. Most work in any langua
 
 124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
-They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
+They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
 There are four groups:
 
@@ -79,7 +79,7 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 
 | Skill | What it checks |
 |---|---|
-| [`domain-language-audit`](skills/general/domain-language-audit/SKILL.md) | Synonyms, homonyms and code terms that differ from the business language |
+| [`domain-language-audit`](skills/general/domain-language-audit/SKILL.md) | Synonyms, homonyms and terms that differ between the code, the product copy and the business; keeps a glossary file |
 | [`context-map-audit`](skills/general/context-map-audit/SKILL.md) | Subdomain classes and the kind of relationship between contexts and providers |
 | [`domain-boundary-audit`](skills/general/domain-boundary-audit/SKILL.md) | Context cohesion and competing owners |
 | [`domain-contract-audit`](skills/general/domain-contract-audit/SKILL.md) | Public API contracts and leaked internals |
