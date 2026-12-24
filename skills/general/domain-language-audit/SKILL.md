@@ -11,15 +11,17 @@ A term is healthy when, inside one context, it has one meaning and people who us
 
 ## Collect the terms
 
-Start from the requested context. For an open scope, take the contexts with the most public functions.
+Start from the requested context. For an open scope only, take the contexts with the most public functions.
 
-Search four places: the declarations (tables, models, enums), the translation catalogs for each locale, the docs and help center, and every surface that returns the code name. In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
+Search four places: the declarations (tables, models, enums), the translation catalogs for each locale (with the message id), the docs and help center, and every surface that returns the code name. In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
 
-Work one concept at a time. Search the translations, not only the message ids: a catalog may use opaque keys. Then make three comparisons, which find the most:
+Work one concept at a time. Search the translations, not only the message ids: a catalog may use opaque keys. Copy also lives outside the catalog, in e-mails, AI tool text and label maps, and analytics properties are names too. Then make these comparisons, which find the most:
 
 1. The same field name across transports (web, API, AI and MCP tools, exports): does it return the same figure?
 2. The translations of one message: does each locale name the same concept?
 3. Each screen label that the help center quotes: does the screen show that label, for that figure?
+4. The same column across transports: under what name does each one return it?
+5. Two functions that classify the same data: who calls each one, and can one user see both groupings?
 
 Read the glossary, help center and product docs when they exist. For each core concept record the name used in schema, module, public function, API, UI copy, docs, and support text.
 
@@ -34,13 +36,13 @@ Read the glossary, help center and product docs when they exist. For each core c
 | False friend | The code name promises something else than the UI label for the same data | Fix the side that is wrong; it can mislead a support answer |
 | Technical name | `data`, `info`, `item`, `manager`, `process` stands for a business fact | Name the fact |
 
-Prove each synonym or homonym with two call sites and what each returns. Similar words are leads. Ask who the authority is when the code and the UI disagree; do not pick a product word alone.
+Prove each synonym or homonym with two call sites and what each returns. Similar words are leads. Ask who the authority is when the code and the UI disagree; do not pick a product word alone. When a recorded decision covers only part of a difference, quote it, report the part it does not cover, and ask.
 
 Weigh the cost. A public API field, a stored enum value, an analytics event or a job name does not change for style: map it at the boundary and record the retired name. Rank by confusion that can reach a user, a figure or a wrong query, then by number of readers.
 
 ## Report
 
-1. **Glossary**, 25 to 40 terms for a whole product, 10 for one context: term, one-line definition, context, UI word per locale, code name, retired synonyms, status (agreed, proposed, open).
+1. **Glossary**, 25 to 40 terms for a whole product, about 10 per context in a smaller scope: term, one-line definition, context, UI word per locale, code name, retired synonyms, status (agreed, proposed, open).
 2. **Findings** with evidence, the misunderstanding each can cause, the proposed word, the sites to change and what must stay for compatibility.
 3. **Questions** only the product owner can answer.
 

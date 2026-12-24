@@ -6,8 +6,7 @@ Read the skill first. These commands find leads in an Elixir and Phoenix project
 
 ```sh
 rg -n 'defp? (get|list|fetch|find|build|calculate|check|valid\w*|format)_\w*|defp? \w+\?' <files>
-rg -n '@doc' -A3 <files>
-rg -n '# .*(must be called|before calling|after calling|for now)' <files>
+rg -n 'defp? (redact|strip|sanitize|exclude|normalize|filter)_\w*' <files>
 ```
 
 Read `@doc` text against the body. Credo and the formatter own what they can detect.

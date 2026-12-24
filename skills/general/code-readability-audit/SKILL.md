@@ -13,9 +13,11 @@ The test is a wrong prediction: a reader sees the name and the signature, predic
 
 Take the requested module, or the hotspots from `change-coupling-audit`: clarity pays where people read and change the most.
 
-Search for names that promise a read or a check (`get`, `list`, `find`, `build`, `check`, `validate`, `format`), doc comments, and comments that state a call order ("must be called", "before calling", "for now"). In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
+Search for names that promise a read or a check (`get`, `list`, `find`, `build`, `check`, `validate`, `format`), and names that promise to remove or keep something (`redact`, `strip`, `sanitize`, `exclude`, `normalize`, `filter`). In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
 
-In a large file, read in this order: names that promise a read or a check, following the private functions they call until you reach a write; doc text against the body, and against the docs of sibling functions; then each public parameter and doc promise ("visible", "active", "for this account") against the filter of the final query.
+In a large file, read in this order: names that promise a read or a check, following the private functions they call until you reach a write; names that promise to remove or keep something, against what their pattern really matches; doc text against the body, including each promised default against the code that applies it; then each public parameter and doc promise ("visible", "active", "for this account") against the filter of the final query.
+
+Compare sibling functions step by step, not only their docs. When `a_breakdown` applies a filter or a normalization that `b_breakdown` lacks, find out if the caller expects them to agree.
 
 ## Read as a caller, then open the body
 
@@ -37,4 +39,4 @@ Before you report, find a caller, commit or bug where the misreading happened or
 
 For each finding: file and line, the prediction, the actual behavior, who is misled, the new name or shape, and the callers to change. Limit the list to what you would defend in review, ranked by harm: wrong use of money, access or data first. Group a repeated pattern into one finding with its count, and propose a check when a tool can detect it.
 
-A repair changes names and structure, not behavior: existing tests pass unchanged except for renamed calls. Hand business words to `domain-language-audit`, duplicated decisions to `rule-owner-audit`, and oversized modules to `domain-boundary-audit` (`schema-responsibility-audit` in an Elixir project).
+A readability repair changes names and structure, not behavior: existing tests pass unchanged except for renamed calls. When the wrong prediction already gives a user a wrong result, report it as a bug, say that its repair changes behavior, and ask for a failing test first. Hand business words to `domain-language-audit`, duplicated decisions to `rule-owner-audit`, and oversized modules to `domain-boundary-audit` (`schema-responsibility-audit` in an Elixir project).

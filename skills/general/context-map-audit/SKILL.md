@@ -39,9 +39,11 @@ For each pair with real traffic, and each external system, read the calls, schem
 
 State who is upstream: the side whose model change breaks the other.
 
-Search for three things: who calls into a provider's namespace, model associations that cross contexts, and raw provider keys read inside a core context. In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
+Search for three things: who calls into a provider's namespace, model associations that cross contexts, and raw provider keys read inside a core context (leave out tool and form parameters). In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
 
 Run them per context or provider; over the whole source tree they return noise. When several providers feed one concept, compare how each writes its state: two parallel state fields mean a reader of one is blind to the other.
+
+A translator can return the domain's struct and still pass the provider's words, sign, unit or time zone. For each field it fills, compare the value it writes with the literals and predicates that the domain tests (`== "SAVINGS"`, `negative?`). A value that no reader matches fails in silence.
 
 ## 3. Judge
 
@@ -49,6 +51,7 @@ First read the project's rules and architecture tests for relationships already 
 
 - A provider's words, enums or nullable shapes in a core context: missing or partial anti-corruption layer. Show one change at the provider that would alter a domain decision.
 - A model association across contexts is a shared database contract. Name its owner and what each side may write.
+- A consumer that rebuilds a concept its supplier owns, such as an income query: compare the filters one by one with the owner's.
 - A context that translates nothing and decides nothing is a pass-through, not a context.
 - A cycle between contexts often hides a third concept or a rule on the wrong side. Name it.
 
@@ -56,4 +59,4 @@ Do not propose an event bus, separate databases, services or a new context for s
 
 ## Report
 
-A Mermaid context map (subdomain class per node, relationship and direction per edge, proposals marked), the classification table with confidence, the relationship table with file evidence, and findings ranked by risk to core subdomains. List what you did not trace. Hand splits to `domain-boundary-audit`, duplicated payload parsing to `provider-signal-owner-audit`, and word conflicts to `domain-language-audit`.
+A Mermaid context map (subdomain class per node, relationship and direction per edge, proposals marked), the classification table with confidence, the relationship table with file evidence, and findings ranked by risk to core subdomains. List what you did not trace. For a narrow scope, map and classify only the contexts in it and their direct neighbors. Hand splits to `domain-boundary-audit`, duplicated payload parsing to `provider-signal-owner-audit`, and word conflicts to `domain-language-audit`.

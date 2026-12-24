@@ -16,13 +16,17 @@ Run from the repository root; `<skill-dir>` is this skill's directory. It reads 
 ```sh
 python3 -B <skill-dir>/scripts/coupling.py --since '6 months ago' --path <source dir>
 python3 -B <skill-dir>/scripts/coupling.py --since '6 months ago' --path <source dir> --depth 3
+python3 -B <skill-dir>/scripts/coupling.py --path <source dir> --path <test dir> --exclude '<generated files>'
 ```
 
 - `hotspots`: commits times current lines. Where a defect or a slow review is most likely to cost.
 - `pairs`: files (or, with `--depth`, directories) changed in the same commit. `degree` is shared commits divided by the commits of the less-changed one.
 - `spread`: how many directories a commit touches at that depth.
+- `skipped`: the largest bulk commits left out, with size and subject.
 
-A commit with more than `--max-files` files is skipped as a bulk change, and the count is printed. If more than 5% are skipped, sample them: real shotgun surgery hides there. Renames split a file's history. With squash merges a commit is one PR; with small commits, degree is understated. Compare two windows with `--until` before you call something a trend.
+Exclude generated files (translation catalogs, schema dumps, lockfiles): they fill the pairs and mean nothing.
+
+A commit with more than `--max-files` files is skipped as a bulk change, and the count is printed. If more than 5% are skipped, sample them from `skipped`, or raise `--max-files` and look for pairs that appear only then: real shotgun surgery hides there. Renames split a file's history. With squash merges a commit is one PR; with small commits, degree is understated. Compare two windows with `--until` before you call something a trend.
 
 ## Judge
 
@@ -41,8 +45,14 @@ For orthogonality, take one likely change (a new provider, status, plan or local
 
 ## Reversibility
 
-List the decisions that would be expensive to change: provider, queue, storage, identifier format, public contract, stored format. For each: how many modules know it, what data depends on it, and what would trigger the change. Report only where a cheap seam now prevents a costly change with a plausible trigger. Do not add an abstraction for a change nobody expects.
+List the decisions that would be expensive to change: provider, queue, storage, identifier format, public contract, stored format. For each: how many modules know it, what data depends on it, and what would trigger the change. Check these against the project's deploy rules:
+
+- Public contract: compare the schema file between two revisions. A removed field, or one that became nullable, breaks an installed client.
+- Jobs: args and worker names are stored. Search for workers named in strings, and for readers of old args.
+- Stored formats: find who still reads the previous shape.
+
+Report only where a cheap seam now prevents a costly change with a plausible trigger. Do not add an abstraction for a change nobody expects.
 
 ## Report
 
-Window, commits read and skipped, then findings by yearly cost: evidence commits, the shared decision, its proposed owner, the files a typical change would stop touching, and the check that proves it. Hand duplicated decisions to `rule-owner-audit` and context splits to `domain-boundary-audit`. In an Elixir project, hand large modules to `schema-responsibility-audit` and context cycles to `context-dependency-audit`.
+Window, commits read and skipped, then findings, defects first and the others by yearly cost: evidence commits, the shared decision, its proposed owner, the files a typical change would stop touching, and the check that proves it. Hand duplicated decisions to `rule-owner-audit` and context splits to `domain-boundary-audit`. In an Elixir project, hand large modules to `schema-responsibility-audit` and context cycles to `context-dependency-audit`.

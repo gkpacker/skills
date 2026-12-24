@@ -11,7 +11,7 @@ A domain event is a past-tense business fact that someone outside the write care
 
 ## Inventory facts and reactions
 
-Search for publishers (and private copies of one), job inserts, flags that turn a reaction off (`skip_`, `defer_`, `notify`), analytics calls, and scheduled jobs that repair later. In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
+Search for publishers (and private copies of one), job inserts, flags that turn a reaction off (`skip_`, `defer_`, `notify`), analytics emitters and then their callers, and scheduled jobs that repair later. In an Elixir project, use the search commands in [references/elixir.md](references/elixir.md).
 
 Work from the fact, not the mechanism. One row per fact:
 
@@ -19,6 +19,10 @@ Work from the fact, not the mechanism. One row per fact:
 |---|---|---|---|---|---|
 
 Include manual edits, imports, jobs, admin actions and AI tools as write paths, and count each provider sync as its own path. For a reaction that a path skips, check if a cron repairs it, and if that job can still see the fact (a deleted row, for example). The last column gives the best findings.
+
+Then search in the other direction. For each reaction, list its callers, and check which producers of the fact are not among them.
+
+Look for the echo that does nothing: a path clears or changes local state, and the provider's webhook for the same fact arrives later, no longer matches the row, and is ignored as stale. Every reaction that lives only in that webhook is lost.
 
 ## Judge
 
@@ -32,7 +36,7 @@ Include manual edits, imports, jobs, admin actions and AI tools as write paths, 
 | Meaning in the consumer | A subscriber compares old and new state to infer the fact | Decide it at the write |
 | Event without a consumer | Published, and nothing subscribes | Delete |
 
-Prove uneven reactions with both paths traced to the end, and say if the difference is on purpose (a silent import, for example). Check the order and repeats a consumer must tolerate.
+Prove uneven reactions with both paths traced to the end, and say if the difference is on purpose (a silent import, for example). Look for the decision in comments, tests, docs and the commit. Call it a bug when a user, a figure or a legal duty gets a wrong result, and a risk otherwise. State what you did to refute it. Check the order and repeats a consumer must tolerate.
 
 Reject an event that turns a required step of one transaction into a delayed one, or that hides a simple call behind indirection. Use the lightest mechanism the project already has.
 
