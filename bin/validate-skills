@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Check every skill, its links, the README and the plugin marketplace. Standard library only."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent).resolve()
+errors = []
+
+
+def check(ok, path, message):
+    if not ok:
+        errors.append(f"{path.relative_to(ROOT)}: {message}")
+
+
+def check_links(path, text):
+    prose = re.sub(r"```.*?```|`[^`\n]*`", "", text, flags=re.S)
+    for link in re.findall(r"\]\(([^)\s]+)\)", prose):
+        if re.match(r"[a-z]+:|#", link):
+            continue
+        target = (path.parent / link.split("#")[0]).resolve()
+        check(target.exists() and target.is_relative_to(ROOT), path, f"broken link {link}")
+
+
+readme = ROOT / "README.md"
+readme_text = readme.read_text(encoding="utf-8")
+check_links(readme, readme_text)
+listed = set(re.findall(r"\]\((skills/[^)]+/SKILL\.md)\)", readme_text))
+
+seen = {}
+folders = sorted(p for p in ROOT.glob("skills/*/*") if p.is_dir())
+for folder in folders:
+    skill = folder / "SKILL.md"
+    if not skill.is_file():
+        check(False, folder, "missing SKILL.md")
+        continue
+    text = skill.read_text(encoding="utf-8")
+    front = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    check(front, skill, "missing frontmatter")
+    fields = dict(re.findall(r"^([\w-]+):[ \t]*(.*)$", front.group(1), re.M)) if front else {}
+    name = fields.get("name", "").strip("\"'")
+    description = fields.get("description", "").strip("\"'")
+    check(name == folder.name, skill, f"name must be {folder.name}")
+    check(40 <= len(description) <= 1024, skill, "description must have 40 to 1024 characters")
+    check(name not in seen, skill, f"name already used in {seen.get(name)}")
+    seen[name] = folder.parent.name
+    check(skill.relative_to(ROOT).as_posix() in listed, skill, "not listed in README.md")
+
+    agent = folder / "agents" / "openai.yaml"
+    prompt = agent.read_text(encoding="utf-8") if agent.is_file() else ""
+    check(prompt, folder, "missing agents/openai.yaml")
+    check(not prompt or re.search(rf"\${re.escape(folder.name)}(?![\w-])", prompt), folder,
+          f"agents/openai.yaml must mention ${folder.name}")
+
+    for doc in sorted(folder.rglob("*.md")):
+        body = doc.read_text(encoding="utf-8")
+        check_links(doc, body)
+        check("\u2014" not in body, doc, "contains an em dash")
+
+marketplace = ROOT / ".claude-plugin" / "marketplace.json"
+plugins = json.loads(marketplace.read_text(encoding="utf-8"))["plugins"]
+published = {(ROOT / path).resolve() for plugin in plugins for path in plugin["skills"]}
+for group in sorted({folder.parent for folder in folders}):
+    check(group in published, group, "group is in no plugin of marketplace.json")
+for path in published:
+    check(path.is_dir(), marketplace, f"missing plugin path {path.name}")
+
+if not folders:
+    errors.append("no skills found")
+if errors:
+    sys.exit("\n".join(errors))
+print(f"ok: {len(folders)} skills")

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elixir Rules"
+  short_description: "Engineering rules for Elixir, Phoenix, Ecto and Oban"
+  default_prompt: "Use $elixir-rules to review this change."

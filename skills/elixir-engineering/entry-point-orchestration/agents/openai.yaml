@@ -1,0 +1,4 @@
+interface:
+  display_name: "Entrypoint Orchestration"
+  short_description: "Move duplicated workflows into one domain service"
+  default_prompt: "Use $entry-point-orchestration to centralize this workflow behind one domain service."

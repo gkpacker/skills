@@ -19,7 +19,7 @@
     },
     {
       "name": "elixir-engineering",
-      "description": "Write Elixir tests, Ecto queries and data scripts, and speed up an ExUnit suite",
+      "description": "Engineering rules for Elixir, tests, Ecto queries, data scripts, a faster ExUnit suite and step-by-step refactors",
       "source": "./",
       "strict": false,
       "skills": ["./skills/elixir-engineering"]

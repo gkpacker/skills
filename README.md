@@ -2,7 +2,7 @@
 
 Audit, product and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
 
-124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
+124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
@@ -10,7 +10,7 @@ There are four groups:
 
 - [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
 - [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
-- [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 5 skills to write tests, queries and data scripts, and to speed up a test suite.
+- [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 10 skills: engineering rules, tests, queries, data scripts, a faster test suite and step-by-step refactors.
 - [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
 
 ## Install
@@ -312,11 +312,23 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 
 | Skill | What it does |
 |---|---|
+| [`elixir-rules`](skills/elixir-engineering/elixir-rules/SKILL.md) | Rules to write and review Elixir code, opened by subject |
 | [`design-elixir-tests`](skills/elixir-engineering/design-elixir-tests/SKILL.md) | Design focused, durable ExUnit tests at the right layer |
 | [`speed-up-exunit-suite`](skills/elixir-engineering/speed-up-exunit-suite/SKILL.md) | Profile, speed up and stabilize ExUnit tests in rounds |
 | [`graphql-operation-contract-tests`](skills/elixir-engineering/graphql-operation-contract-tests/SKILL.md) | Test Absinthe operations with one client-shaped document each |
 | [`composable-queries`](skills/elixir-engineering/composable-queries/SKILL.md) | Build Ecto reads as pipelines of small, named steps |
 | [`iex-scripts`](skills/elixir-engineering/iex-scripts/SKILL.md) | Write safe IEx scripts for data repairs and backfills |
+
+### Refactors
+
+These fix problems that audits such as `entrypoint-centralization-audit` and `oban-worker-audit` find. They assume a domain layer with services or contexts, and follow your project's layering when it differs.
+
+| Skill | What it does |
+|---|---|
+| [`entry-point-orchestration`](skills/elixir-engineering/entry-point-orchestration/SKILL.md) | Move a workflow rebuilt by several entrypoints into one service |
+| [`repository-query-migration`](skills/elixir-engineering/repository-query-migration/SKILL.md) | Move Ecto access into Queries and Repository modules |
+| [`thin-oban-worker-migration`](skills/elixir-engineering/thin-oban-worker-migration/SKILL.md) | Move business logic out of Oban workers |
+| [`form-module-migration`](skills/elixir-engineering/form-module-migration/SKILL.md) | Move LiveView form logic into its own module |
 
 ## Product
 
