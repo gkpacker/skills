@@ -1,7 +1,7 @@
 {
   "name": "gkpacker-skills",
   "owner": { "name": "Gabriel Packer" },
-  "metadata": { "description": "Audit skills for software projects, general and Elixir" },
+  "metadata": { "description": "Audit skills for software projects, general and Elixir, and product management skills" },
   "plugins": [
     {
       "name": "general-code-audit",
@@ -16,6 +16,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/elixir"]
+    },
+    {
+      "name": "product-management",
+      "description": "Challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/product"]
     }
   ]
 }

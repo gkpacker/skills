@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Project"
+  short_description: "Turn an agreed scope into milestones and ready tickets"
+  default_prompt: "Use $plan-project to turn this scope into milestones, tickets and a dependency graph."

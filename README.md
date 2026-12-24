@@ -1,17 +1,18 @@
 # Skills
 
-124 audit skills for software projects, and `audit-tree`, which runs many of them in parallel.
+124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, and 6 product management skills.
 
-They work in Claude Code, Codex and other agents that read `SKILL.md`. Each skill covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask.
+They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask.
 
-There are two groups:
+There are three groups:
 
 - [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
 - [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
+- [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
 
 ## Install
 
-In an Elixir project, install both groups: the Elixir skills refer to general ones. In any other project, install only the general group. Skill descriptions use context in every session.
+In an Elixir project, install the general and Elixir groups: the Elixir skills refer to general ones. In any other project, install the general group. The product group works alone. Skill descriptions use context in every session.
 
 ### Claude Code
 
@@ -19,6 +20,7 @@ In an Elixir project, install both groups: the Elixir skills refer to general on
 /plugin marketplace add gkpacker/skills
 /plugin install general-code-audit@gkpacker-skills
 /plugin install elixir-code-audit@gkpacker-skills
+/plugin install product-management@gkpacker-skills
 ```
 
 Plugin skills have a prefix, for example `/general-code-audit:domain-language-audit`.
@@ -36,17 +38,20 @@ Or install the skills in your project with the command below and commit the file
 ### Codex and other agents
 
 ```sh
-npx skills add gkpacker/skills                                             # both groups
+npx skills add gkpacker/skills                                             # all groups
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/general  # general only
+npx skills add https://github.com/gkpacker/skills/tree/main/skills/product  # product only
 ```
 
-You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general` and `elixir`, not the groups themselves, and keep them side by side: some skills use files from others.
+You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general`, `elixir` and `product`, not the groups themselves, and keep them side by side: some skills use files from others.
 
 ## Use
 
 Ask for a skill by name:
 
 > Use `domain-language-audit` on the orders context.
+
+> Use `product-manager`: should we build shared carts?
 
 To run several, use the `audit-tree` skill. With the Codex CLI installed, there is also a command:
 
@@ -59,7 +64,7 @@ python3 <skill-dir>/scripts/launch.py --audit-only --skills elixir --max-agents 
 python3 <skill-dir>/scripts/launch.py --audit-only --skills all --max-agents 8 --dry-run
 ```
 
-The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both groups or `elixir` for the 25 specialized audits alone.
+The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both audit groups or `elixir` for the 25 specialized audits alone.
 
 Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to preview the selection and `--max-agents` to limit concurrent agents. This limit does not reduce the number of audits selected.
 
@@ -296,3 +301,21 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 | Skill | What it checks |
 |---|---|
 | [`ecto-sandbox-audit`](skills/elixir/ecto-sandbox-audit/SKILL.md) | Verify SQL Sandbox ownership across test processes |
+
+## Product
+
+The skills find the tracker your project uses (Linear, Jira, GitHub Issues or another), map its fields and relate new tickets to existing ones.
+
+- **From an idea:** `product-manager` > `write-spec` > `cut-scope` > `plan-project`
+- **From an audit:** `audit-tree` or any audit > `plan-audit-fixes`
+
+Use only the steps you need.
+
+| Skill | What it does |
+|---|---|
+| [`product-manager`](skills/product/product-manager/SKILL.md) | Challenge a product idea and recommend what to build |
+| [`write-spec`](skills/product/write-spec/SKILL.md) | Turn an idea into a short spec with a first milestone |
+| [`cut-scope`](skills/product/cut-scope/SKILL.md) | Reduce a plan to the smallest version worth shipping |
+| [`plan-project`](skills/product/plan-project/SKILL.md) | Turn an agreed scope into milestones and ready tickets |
+| [`plan-audit-fixes`](skills/product/plan-audit-fixes/SKILL.md) | Turn audit findings into a short, ordered set of tickets |
+| [`review-roadmap`](skills/product/review-roadmap/SKILL.md) | Decide what to build next, defer and drop |

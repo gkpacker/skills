@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Roadmap"
+  short_description: "Decide what to build next, defer and drop"
+  default_prompt: "Use $review-roadmap to recommend what to build next and what to defer."

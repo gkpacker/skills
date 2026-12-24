@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Manager"
+  short_description: "Challenge a product idea and recommend what to build"
+  default_prompt: "Use $product-manager to challenge this idea and recommend the smallest thing worth building."
