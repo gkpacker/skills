@@ -73,6 +73,8 @@ The `general` group includes `solid-audit`, `duplication-audit` and `magic-liter
 
 Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to preview the selection and `--max-agents` to limit concurrent agents. This limit does not reduce the number of audits selected.
 
+The report separates what is wrong today from what a refactor would help. For each proposal to centralize code, it counts the places you would fix now and after. It also shows which functions have tests that protect their behavior, starting with the ones it proposes to refactor. With `--apply`, missing tests come before the refactor, each correction gets a regression test, and the PR explains what changed and why. See [Safe refactor](skills/general/audit-tree/references/safe-refactor.md).
+
 ## General
 
 ### Architecture and DDD
@@ -211,7 +213,7 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 |---|---|
 | [`mutation-coverage-audit`](skills/general/mutation-coverage-audit/SKILL.md) | Find surviving mutants and missing owner test paths |
 | [`property-testing-audit`](skills/general/property-testing-audit/SKILL.md) | Test domain invariants with bounded generated inputs |
-| [`test-audit`](skills/general/test-audit/SKILL.md) | Map business behavior to meaningful assertions |
+| [`test-audit`](skills/general/test-audit/SKILL.md) | Map business behavior to meaningful assertions and find functions with no protecting test |
 | [`test-smell-audit`](skills/general/test-smell-audit/SKILL.md) | Find tests that obscure intent or failure causes |
 | [`test-isolation-audit`](skills/general/test-isolation-audit/SKILL.md) | Trace state leaks and order-dependent tests |
 | [`flaky-test-audit`](skills/general/flaky-test-audit/SKILL.md) | Diagnose inconsistent outcomes on the same revision |
@@ -347,3 +349,7 @@ Use only the steps you need.
 | [`plan-project`](skills/product/plan-project/SKILL.md) | Turn an agreed scope into milestones and ready tickets |
 | [`plan-audit-fixes`](skills/product/plan-audit-fixes/SKILL.md) | Turn audit findings into a short, ordered set of tickets |
 | [`review-roadmap`](skills/product/review-roadmap/SKILL.md) | Decide what to build next, defer and drop |
+
+## License
+
+[MIT](LICENSE). You can use, change and sell these skills. Keep the copyright and license notice in copies or substantial portions.

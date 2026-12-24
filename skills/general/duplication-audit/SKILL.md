@@ -49,3 +49,5 @@ before extracting. Keep provider policy at each adapter, use the narrowest
 existing owner, migrate callers and remove obsolete paths. Recheck callers,
 architecture boundaries and the affected workflows. Report remaining
 differences and unverified paths. Line savings alone do not justify a helper.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

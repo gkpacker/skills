@@ -17,3 +17,5 @@ Search every spelling of the operation (`delete_invoice`, `deleteInvoice`) in so
 - Identify channel-specific protections (consent, idempotency, restricted grants). Preserve deliberate restrictions. If product intent conflicts, document the decision needed before changing access. Never widen permissions merely for consistency.
 
 Report the first point of divergence, callers, policy owner and tests with file locations. Reuse [authorization-scope-audit](../authorization-scope-audit/SKILL.md) for deeper access reviews and [rule-owner-audit](../rule-owner-audit/SKILL.md) for calculation differences. Prove repairs through the affected public paths.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

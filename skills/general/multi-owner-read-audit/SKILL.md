@@ -72,3 +72,5 @@ One row per operation: trigger, owners, queries before and after, exact
 repeats, growth per row kind, test. Then the findings by cost, the repeats kept
 with their reason, and what you did not measure. State query counts, plan
 costs, and latency separately.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

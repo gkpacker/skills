@@ -12,3 +12,5 @@ Read AGENTS.md, CLAUDE.md and the applicable project rules. Report by default. E
 3. Estimate recurring cost from changes touching both paths, repeated incidents, time spent and blocked work. Keep observations separate from forecasts. Compare removal effort, dependencies and rollback options. Group symptoms that would disappear with one change.
 
 Report source locations, owner, remaining constraint, evidence of cost, smallest repayment step and a measurable exit condition. Avoid ranking by comment count or age alone.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

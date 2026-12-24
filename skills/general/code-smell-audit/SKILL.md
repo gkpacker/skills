@@ -13,3 +13,5 @@ Read AGENTS.md, CLAUDE.md and the applicable project rules. Report by default. E
 4. Sketch one move and replay the change. Check dependency direction, extra reads and whether independent consumers now have to change together. Preserve intentional adapters and snapshots.
 
 Report the smell, source and caller locations, concrete cost, counterexample and smallest verified improvement. Group manifestations of one root decision under one finding.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

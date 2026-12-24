@@ -117,6 +117,9 @@ Each report contains evidence paths, a concrete failure or ownership conflict,
 affected behavior, confidence, proposed repair, candidate files, dependencies,
 compatibility constraints and validation. Separate defects, missing evidence,
 design alternatives and not-applicable scope. Missing evidence is not a clean audit.
+Give every auditor the path of [safe-refactor.md](references/safe-refactor.md). A
+proposal to move, merge, split or rewrite code includes its test table: each
+function it changes, the test that protects it and the test to add first.
 Auditors do not run competing builds, benchmarks, formatters or database checks.
 They request bounded checks from the coordinator. Existing test reports may be read.
 
@@ -130,6 +133,21 @@ For local runtime evidence, the coordinator follows the measurement protocol of
 `runtime-regression-audit` or the project's own.
 Share one verified server, serialize measurements and give auditors only
 sanitized results. A dry run validates selection, not the measurements.
+
+Write the consolidated findings to `findings.md` in the run directory, with these
+sections:
+
+1. **Wrong today:** defects, each with a failing input and every affected copy.
+2. **What centralizing helps:** one row per proposed owner, with the defects from
+   section 1 it covers, the places to fix today and after, and whether to fix or
+   centralize first. A defect that no owner helps stays in section 1 only.
+3. **Refactors with the same behavior:** the other structural proposals.
+4. **Test protection:** the merged test tables. List functions with a proposed
+   refactor first, then other public functions in scope with no protecting test.
+   The second list comes from `test-audit`; without it, say that only refactor
+   candidates were checked. State which functions were not checked.
+5. **Decisions and missing evidence:** copies that disagree with no known right
+   answer, unproven findings and audits that did not run.
 
 In audit-only mode, return the consolidated findings and stop without source
 edits, commits, pushes or PR creation. The launcher itself defaults to this mode.
@@ -156,6 +174,12 @@ condition. The child changes only those files and reports the result to its
 auditor. It does not stage, commit, push, publish, format the repository or run
 builds independently in the shared checkout. The root owns those operations.
 
+Follow the order in [safe-refactor.md](references/safe-refactor.md). For a refactor,
+the child first adds the missing tests; the root runs them on the unchanged code
+before it grants the source edit. For a defect, the root runs the regression test
+before the fix and records the failure. The root serializes these focused runs and
+pauses other edits that could affect them. A unit without this evidence is not accepted.
+
 The owning auditor reviews the diff against its finding and the other affected
 audit lenses. It reports accepted, needs repair, or blocked with evidence.
 Send bounded repairs to the same owner. No new speculative audit cycle is
@@ -172,6 +196,10 @@ The root verifies the integrated diff, checks every accepted finding's evidence,
 and publishes one non-draft PR on the existing feature branch. Preserve other
 sessions' changes. Report publication blockers without bypassing hooks.
 Keep review and CI monitoring outside this command unless separately requested.
+
+The PR description lists every behavior change with before, after, why it was
+wrong, what was fixed and its regression test. It also names the refactors with
+no intended behavior change and the tests that ran before and after them.
 
 Return the run path and tree, every skill's disposition, changed files, checks,
 requested versus observed model/tier settings, remaining decisions and PR URL.

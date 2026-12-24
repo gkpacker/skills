@@ -12,3 +12,5 @@ Read AGENTS.md, CLAUDE.md and the applicable project rules. Report by default. E
 3. Try to disprove equivalence. A one-line lookup may drop duplicate keys or lose order. An extra layer may enforce tenant scope, isolate I/O or support a second caller. Keep such obligations explicit. Send hypothetical future requirements to `yagni-audit`.
 
 Report the original path with source locations, simpler sketch, counterexample checked, trade-off and parity test. Reject a shorter version that hides a decision or increases runtime cost.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

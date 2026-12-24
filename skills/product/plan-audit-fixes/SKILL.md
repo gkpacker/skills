@@ -9,7 +9,7 @@ An audit reports what is wrong. This skill decides what is worth fixing and turn
 
 ## 1. Collect
 
-Read AGENTS.md, CLAUDE.md and the reports the user named. For an `audit-tree` run, start with its consolidated findings, then `.context/audit-tree/<run-id>/audits/`. Without a consolidated file, read the reports one by one. If there are several runs, use the latest and say which one. Keep a reference for each finding: the audit, its title and its location.
+Read AGENTS.md, CLAUDE.md and the reports the user named. For an `audit-tree` run, start with its consolidated findings (`findings.md` in the run directory), then `.context/audit-tree/<run-id>/audits/`. Without a consolidated file, read the reports one by one. If there are several runs, use the latest and say which one. Keep a reference for each finding: the audit, its title and its location.
 
 List the selected audits that did not run or found no evidence, using the run's `manifest.json`. They are not clean results. Without a manifest, say which audits you have and do not list the rest of the catalog.
 
@@ -30,6 +30,8 @@ Do not raise the severity an audit gave without new evidence.
 Merge findings that one change would fix, even when they come from different audits. Keep apart findings that only share a file or a category. Do not make one ticket per audit, or one large "fix audit findings" ticket.
 
 Split a finding that needs two separate fixes, and name the parts (E6a, E6b).
+
+Keep a defect and the refactor that would make it easier to fix as separate findings, and link them. When several copies share the defect, count the places to fix today and after centralizing. Fix first when the harm is happening now or the refactor is large or uncertain. Centralize first, then fix once, when the harm can wait and tests protect the move. Say which copies keep the defect until then.
 
 When two audits give opposite advice, name the conflict and recommend one. Check also whether the fix for one finding makes another worse. If it does, order the tickets or merge them.
 
@@ -65,7 +67,9 @@ Follow the size and split rules in [plan-project](../plan-project/SKILL.md). Wri
 <The contracts the fix has to preserve.>
 
 ## Acceptance criteria
-- [ ] <A regression test that fails before the fix>
+- [ ] <For a defect: a regression test that fails before the fix and passes after>
+- [ ] <For a refactor: tests of each changed function that pass before and after, with the missing ones added first>
+- [ ] <The PR explains each behavior change: before, after, why it was wrong and what was fixed>
 
 ## Validation
 <How to reproduce it, and the signal that shows it works.>
