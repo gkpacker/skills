@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Spec"
+  short_description: "Turn an idea into a short spec with a first milestone"
+  default_prompt: "Use $write-spec to challenge this idea and turn it into a short product spec."

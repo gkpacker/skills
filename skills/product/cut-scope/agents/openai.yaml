@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut Scope"
+  short_description: "Reduce a plan to the smallest version worth shipping"
+  default_prompt: "Use $cut-scope to reduce this plan to the smallest version worth shipping."
