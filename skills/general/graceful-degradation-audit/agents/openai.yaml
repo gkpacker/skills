@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graceful Degradation Audit"
+  short_description: "Check behavior when optional dependencies fail"
+  default_prompt: "Use $graceful-degradation-audit to check behavior when optional dependencies fail and report the evidence."

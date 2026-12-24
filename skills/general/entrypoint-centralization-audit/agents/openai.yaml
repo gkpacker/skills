@@ -1,0 +1,4 @@
+interface:
+  display_name: "Entrypoint Centralization Audit"
+  short_description: "Find workflows rebuilt across delivery channels"
+  default_prompt: "Use $entrypoint-centralization-audit to find workflows rebuilt across delivery channels and report the evidence."

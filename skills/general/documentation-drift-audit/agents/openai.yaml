@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentation Drift Audit"
+  short_description: "Verify instructions and examples against the code"
+  default_prompt: "Use $documentation-drift-audit to verify instructions and examples against the code and report the evidence."

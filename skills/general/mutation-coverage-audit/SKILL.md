@@ -14,7 +14,7 @@ Search the dependency file, the CI workflows, the scripts and the config files f
 If the project has none, report that and stop: adding a tool is a separate decision.
 
 1. Read the actual report and log for each run. Record scope, timeout, selected tests and the mutant change. A zero-mutant or truncated run says little about coverage. A green advisory workflow can still contain survivors.
-2. Locate the smallest existing test of the observable effect. Compare the selected test paths and workflow triggers with the code they claim to cover. Reproduce a plausible survivor against the real assertion and a passing control with a focused test run (`test-audit`, when installed) or in an isolated copy. Leave shared files untouched.
+2. Locate the smallest existing test of the observable effect. Compare the selected test paths and workflow triggers with the code they claim to cover. Reproduce a plausible survivor against the real assertion and a passing control with an authorized focused test run or in an isolated copy. Use [test-audit](../test-audit/SKILL.md) to map gaps to observable behavior. Leave shared files untouched.
 3. Repair selection before adding duplicate tests. If the selected test still passes, strengthen the assertion. Verify source-only, test-only and deletion cases. Record equivalent mutants separately. Respect the configured exclusions and CI worker limits.
 
 With custom mutators, preview the actual substitutions on one file (dry run, when the tool has it) and check the report for each owner. A change in AST shape can remove a mutation site while the other owners still pass. Only a completed run establishes which mutants the tests kill.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "YAGNI Audit"
+  short_description: "Find speculative features and unused extension points"
+  default_prompt: "Use $yagni-audit to find speculative features and unused extension points and report the evidence."

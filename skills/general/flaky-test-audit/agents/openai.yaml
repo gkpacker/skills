@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flaky Test Audit"
+  short_description: "Diagnose inconsistent outcomes on the same revision"
+  default_prompt: "Use $flaky-test-audit to diagnose inconsistent outcomes on the same revision and report the evidence."

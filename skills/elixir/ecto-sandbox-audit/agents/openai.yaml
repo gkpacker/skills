@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecto Sandbox Audit"
+  short_description: "Verify SQL Sandbox ownership across test processes"
+  default_prompt: "Use $ecto-sandbox-audit to verify SQL Sandbox ownership across test processes and report the evidence."

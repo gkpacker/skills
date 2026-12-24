@@ -1,13 +1,13 @@
 # Skills
 
-73 audit skills for software projects, and `audit-tree`, which runs many of them in parallel.
+124 audit skills for software projects, and `audit-tree`, which runs many of them in parallel.
 
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each skill covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask.
 
 There are two groups:
 
-- [**General**](#general) (`skills/general`): 58 audits you can use across languages, plus `audit-tree`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
-- [**Elixir**](#elixir) (`skills/elixir`): 15 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
+- [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
+- [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
 
 ## Install
 
@@ -53,12 +53,15 @@ To run several, use the `audit-tree` skill. With the Codex CLI installed, there 
 ```sh
 python3 <skill-dir>/scripts/launch.py --list
 python3 <skill-dir>/scripts/launch.py --audit-only --skills domain-language-audit,context-map-audit
-python3 <skill-dir>/scripts/launch.py --audit-only --skills general
+python3 <skill-dir>/scripts/launch.py --audit-only --skills test-audit,mocking-audit,flaky-test-audit
+python3 <skill-dir>/scripts/launch.py --audit-only --skills general --max-agents 8
+python3 <skill-dir>/scripts/launch.py --audit-only --skills elixir --max-agents 8
+python3 <skill-dir>/scripts/launch.py --audit-only --skills all --max-agents 8 --dry-run
 ```
 
-The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both groups or `elixir` for the 15 specialized audits alone.
+The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both groups or `elixir` for the 25 specialized audits alone.
 
-Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
+Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to preview the selection and `--max-agents` to limit concurrent agents. This limit does not reduce the number of audits selected.
 
 ## General
 
@@ -78,6 +81,8 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | [`context-dependency-audit`](skills/general/context-dependency-audit/SKILL.md) | Trace cycles and access to private domain modules |
 | [`schema-responsibility-audit`](skills/general/schema-responsibility-audit/SKILL.md) | Schemas and facades that hold logic owned by services, reads or translators, and polymorphic relations without foreign keys |
 | [`presentation-boundary-audit`](skills/general/presentation-boundary-audit/SKILL.md) | Text, formatting and URLs built inside the domain instead of at the transport |
+| [`entrypoint-centralization-audit`](skills/general/entrypoint-centralization-audit/SKILL.md) | Find workflows rebuilt across delivery channels |
+| [`dependency-direction-audit`](skills/general/dependency-direction-audit/SKILL.md) | Trace policy dependencies on concrete infrastructure |
 
 ### Code quality
 
@@ -92,6 +97,16 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | [`magic-literal-audit`](skills/general/magic-literal-audit/SKILL.md) | Find unnamed thresholds, magic strings and scattered closed sets |
 | [`metaprogramming-audit`](skills/general/metaprogramming-audit/SKILL.md) | Review macros, code generation and build inputs |
 | [`behavioral-contract-audit`](skills/general/behavioral-contract-audit/SKILL.md) | Compare observable guarantees of interchangeable adapters |
+| [`kiss-audit`](skills/general/kiss-audit/SKILL.md) | Simplify working code while preserving its contracts |
+| [`yagni-audit`](skills/general/yagni-audit/SKILL.md) | Find speculative features and unused extension points |
+| [`code-smell-audit`](skills/general/code-smell-audit/SKILL.md) | Diagnose misplaced behavior and coupled changes |
+| [`cognitive-complexity-audit`](skills/general/cognitive-complexity-audit/SKILL.md) | Trace nested decisions and difficult control flow |
+| [`law-of-demeter-audit`](skills/general/law-of-demeter-audit/SKILL.md) | Find callers coupled to distant object internals |
+| [`tell-dont-ask-audit`](skills/general/tell-dont-ask-audit/SKILL.md) | Locate decisions made outside the responsible owner |
+| [`command-query-separation-audit`](skills/general/command-query-separation-audit/SKILL.md) | Separate promised reads from state-changing commands |
+| [`primitive-obsession-audit`](skills/general/primitive-obsession-audit/SKILL.md) | Identify primitives that erase domain distinctions |
+| [`defensive-programming-audit`](skills/general/defensive-programming-audit/SKILL.md) | Check redundant guards and silent fallbacks |
+| [`idiomatic-code-audit`](skills/general/idiomatic-code-audit/SKILL.md) | Check usage against language and project idioms |
 
 ### Types and contracts
 
@@ -127,6 +142,11 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | [`external-call-resilience-audit`](skills/general/external-call-resilience-audit/SKILL.md) | Timeouts, retries, idempotency and user-visible failure of provider calls and webhooks |
 | [`operability-audit`](skills/general/operability-audit/SKILL.md) | Failures that leave no log, metric, alert or way to diagnose and repair |
 | [`telemetry-cost-audit`](skills/general/telemetry-cost-audit/SKILL.md) | Measure handler overhead, series growth and exporter drains |
+| [`backpressure-audit`](skills/general/backpressure-audit/SKILL.md) | Trace queue limits and behavior under excess load |
+| [`graceful-degradation-audit`](skills/general/graceful-degradation-audit/SKILL.md) | Check behavior when optional dependencies fail |
+| [`graceful-shutdown-audit`](skills/general/graceful-shutdown-audit/SKILL.md) | Verify drain order and interrupted work recovery |
+| [`resource-lifecycle-audit`](skills/general/resource-lifecycle-audit/SKILL.md) | Trace acquisition and cleanup on every exit path |
+| [`disaster-recovery-audit`](skills/general/disaster-recovery-audit/SKILL.md) | Check restore evidence against recovery objectives |
 
 ### Database and reads
 
@@ -142,6 +162,11 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | [`preload-audit`](skills/general/preload-audit/SKILL.md) | Trace ORM association loads, joins and N+1 reads |
 | [`graphql-overfetch-audit`](skills/general/graphql-overfetch-audit/SKILL.md) | Trace work for unselected GraphQL fields |
 | [`database-maintenance-audit`](skills/general/database-maintenance-audit/SKILL.md) | Inspect pruning, retention and database maintenance costs |
+| [`migration-safety-audit`](skills/general/migration-safety-audit/SKILL.md) | Assess migration locks, rewrites and backfill risk |
+| [`database-integrity-audit`](skills/general/database-integrity-audit/SKILL.md) | Verify constraints across all write paths |
+| [`index-efficiency-audit`](skills/general/index-efficiency-audit/SKILL.md) | Assess redundant indexes and their write costs |
+| [`transaction-boundary-audit`](skills/general/transaction-boundary-audit/SKILL.md) | Check commit scope and partial persistence |
+| [`pagination-audit`](skills/general/pagination-audit/SKILL.md) | Check page boundaries, stable ordering and cursor use |
 
 ### Performance
 
@@ -154,6 +179,14 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | [`serialization-audit`](skills/general/serialization-audit/SKILL.md) | Measure encoded payload sizes and serialization costs |
 | [`application-startup-audit`](skills/general/application-startup-audit/SKILL.md) | Separate compilation, application boot and readiness |
 | [`compile-dependency-audit`](skills/general/compile-dependency-audit/SKILL.md) | Trace build dependencies and incremental rebuilds |
+
+### APIs
+
+| Skill | What it checks |
+|---|---|
+| [`api-design-audit`](skills/general/api-design-audit/SKILL.md) | Review API semantics and consistency across operations |
+| [`api-compatibility-audit`](skills/general/api-compatibility-audit/SKILL.md) | Detect breaking changes for existing API clients |
+| [`api-documentation-audit`](skills/general/api-documentation-audit/SKILL.md) | Compare API examples and schemas with real behavior |
 
 ### Interface
 
@@ -168,6 +201,27 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 |---|---|
 | [`mutation-coverage-audit`](skills/general/mutation-coverage-audit/SKILL.md) | Find surviving mutants and missing owner test paths |
 | [`property-testing-audit`](skills/general/property-testing-audit/SKILL.md) | Test domain invariants with bounded generated inputs |
+| [`test-audit`](skills/general/test-audit/SKILL.md) | Map business behavior to meaningful assertions |
+| [`test-smell-audit`](skills/general/test-smell-audit/SKILL.md) | Find tests that obscure intent or failure causes |
+| [`test-isolation-audit`](skills/general/test-isolation-audit/SKILL.md) | Trace state leaks and order-dependent tests |
+| [`flaky-test-audit`](skills/general/flaky-test-audit/SKILL.md) | Diagnose inconsistent outcomes on the same revision |
+| [`mocking-audit`](skills/general/mocking-audit/SKILL.md) | Check test doubles against real collaborator behavior |
+| [`test-pyramid-audit`](skills/general/test-pyramid-audit/SKILL.md) | Review coverage distribution across test layers |
+| [`test-performance-audit`](skills/general/test-performance-audit/SKILL.md) | Attribute suite time to setup, work and waiting |
+| [`contract-testing-audit`](skills/general/contract-testing-audit/SKILL.md) | Check consumer expectations against provider behavior |
+
+### Engineering and maintenance
+
+| Skill | What it checks |
+|---|---|
+| [`configuration-audit`](skills/general/configuration-audit/SKILL.md) | Trace effective settings across environments |
+| [`feature-flag-audit`](skills/general/feature-flag-audit/SKILL.md) | Review rollout decisions and expired flag paths |
+| [`dependency-hygiene-audit`](skills/general/dependency-hygiene-audit/SKILL.md) | Review dependency use, scope and maintenance cost |
+| [`documentation-drift-audit`](skills/general/documentation-drift-audit/SKILL.md) | Verify instructions and examples against the code |
+| [`ci-efficiency-audit`](skills/general/ci-efficiency-audit/SKILL.md) | Find wasted CI work and delays on the critical path |
+| [`build-reproducibility-audit`](skills/general/build-reproducibility-audit/SKILL.md) | Trace build variance to missing or unstable inputs |
+| [`developer-experience-audit`](skills/general/developer-experience-audit/SKILL.md) | Trace friction from setup to the first verified change |
+| [`technical-debt-audit`](skills/general/technical-debt-audit/SKILL.md) | Prioritize workarounds by ongoing cost and risk |
 
 ### Text for agents
 
@@ -188,6 +242,9 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 | Skill | What it checks |
 |---|---|
 | [`elixir-polymorphism-audit`](skills/elixir/elixir-polymorphism-audit/SKILL.md) | Choose protocols, behaviours or explicit clauses |
+| [`elixir-anti-patterns-audit`](skills/elixir/elixir-anti-patterns-audit/SKILL.md) | Check Elixir code against documented anti-patterns |
+| [`pattern-matching-audit`](skills/elixir/pattern-matching-audit/SKILL.md) | Review Elixir match coverage and clause ordering |
+| [`with-clause-audit`](skills/elixir/with-clause-audit/SKILL.md) | Trace Elixir with failures to the step that produced them |
 
 ### Types and contracts
 
@@ -207,12 +264,17 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 |---|---|
 | [`otp-reliability-audit`](skills/elixir/otp-reliability-audit/SKILL.md) | Check process ownership, timeouts and stale messages |
 | [`oban-runtime-audit`](skills/elixir/oban-runtime-audit/SKILL.md) | Compare job backlog, wait time, retries and run duration |
+| [`supervision-tree-audit`](skills/elixir/supervision-tree-audit/SKILL.md) | Verify OTP restart scope and child dependencies |
+| [`genserver-necessity-audit`](skills/elixir/genserver-necessity-audit/SKILL.md) | Assess the need for a serialized process boundary |
+| [`task-concurrency-audit`](skills/elixir/task-concurrency-audit/SKILL.md) | Check Task lifetimes, limits and failure handling |
+| [`oban-worker-audit`](skills/elixir/oban-worker-audit/SKILL.md) | Review job arguments, uniqueness and retry decisions |
 
 ### Database and reads
 
 | Skill | What it checks |
 |---|---|
 | [`ecto-pool-audit`](skills/elixir/ecto-pool-audit/SKILL.md) | Separate Ecto checkout wait from database and decode time |
+| [`ecto-changeset-audit`](skills/elixir/ecto-changeset-audit/SKILL.md) | Review casting, validation and persistence errors |
 
 ### Performance
 
@@ -227,3 +289,10 @@ Each audit in `audit-tree` is one agent and consumes tokens. Start with a few.
 |---|---|
 | [`liveview-component-audit`](skills/elixir/liveview-component-audit/SKILL.md) | LiveView components, reusable control ownership, Storybook coverage and UI contracts |
 | [`liveview-runtime-audit`](skills/elixir/liveview-runtime-audit/SKILL.md) | Measure connected LiveView events and process lifetime |
+| [`liveview-assigns-audit`](skills/elixir/liveview-assigns-audit/SKILL.md) | Check assign ownership and HEEx change tracking |
+
+### Tests
+
+| Skill | What it checks |
+|---|---|
+| [`ecto-sandbox-audit`](skills/elixir/ecto-sandbox-audit/SKILL.md) | Verify SQL Sandbox ownership across test processes |

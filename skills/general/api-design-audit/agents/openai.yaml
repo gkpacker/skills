@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Design Audit"
+  short_description: "Review API semantics and consistency across operations"
+  default_prompt: "Use $api-design-audit to review API semantics and consistency across operations and report the evidence."

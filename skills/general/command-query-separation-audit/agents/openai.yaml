@@ -1,0 +1,4 @@
+interface:
+  display_name: "Command Query Separation Audit"
+  short_description: "Separate promised reads from state-changing commands"
+  default_prompt: "Use $command-query-separation-audit to separate promised reads from state-changing commands and report the evidence."

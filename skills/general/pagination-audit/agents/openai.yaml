@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pagination Audit"
+  short_description: "Check page boundaries, stable ordering and cursor use"
+  default_prompt: "Use $pagination-audit to check page boundaries, stable ordering and cursor use and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Flag Audit"
+  short_description: "Review rollout decisions and expired flag paths"
+  default_prompt: "Use $feature-flag-audit to review rollout decisions and expired flag paths and report the evidence."

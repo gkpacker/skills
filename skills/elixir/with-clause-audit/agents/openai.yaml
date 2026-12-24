@@ -1,0 +1,4 @@
+interface:
+  display_name: "With Clause Audit"
+  short_description: "Trace Elixir with failures to the step that produced them"
+  default_prompt: "Use $with-clause-audit to trace Elixir with failures to the step that produced them and report the evidence."

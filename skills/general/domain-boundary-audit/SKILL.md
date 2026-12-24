@@ -1,6 +1,6 @@
 ---
 name: domain-boundary-audit
-description: Audit context cohesion, domain ownership, and oversized facades. Use when reviewing god modules, competing domain owners, dependency cycles, or a proposed context split. Produces an evidence-based boundary assessment; entrypoint-centralization-audit (if installed) owns duplicated workflows across transports.
+description: Audit context cohesion, domain ownership, and oversized facades. Use when reviewing god modules, competing domain owners, dependency cycles, or a proposed context split. Use entrypoint-centralization-audit for duplicated workflows across transports.
 ---
 
 # Domain Boundary Audit

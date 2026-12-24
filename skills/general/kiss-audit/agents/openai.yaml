@@ -1,0 +1,4 @@
+interface:
+  display_name: "KISS Audit"
+  short_description: "Simplify working code while preserving its contracts"
+  default_prompt: "Use $kiss-audit to simplify working code while preserving its contracts and report the evidence."

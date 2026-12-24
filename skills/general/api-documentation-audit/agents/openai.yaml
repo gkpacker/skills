@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Documentation Audit"
+  short_description: "Compare API examples and schemas with real behavior"
+  default_prompt: "Use $api-documentation-audit to compare API examples and schemas with real behavior and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Smell Audit"
+  short_description: "Find tests that obscure intent or failure causes"
+  default_prompt: "Use $test-smell-audit to find tests that obscure intent or failure causes and report the evidence."

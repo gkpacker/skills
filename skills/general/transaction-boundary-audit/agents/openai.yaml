@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transaction Boundary Audit"
+  short_description: "Check commit scope and partial persistence"
+  default_prompt: "Use $transaction-boundary-audit to check commit scope and partial persistence and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Disaster Recovery Audit"
+  short_description: "Check restore evidence against recovery objectives"
+  default_prompt: "Use $disaster-recovery-audit to check restore evidence against recovery objectives and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backpressure Audit"
+  short_description: "Trace queue limits and behavior under excess load"
+  default_prompt: "Use $backpressure-audit to trace queue limits and behavior under excess load and report the evidence."

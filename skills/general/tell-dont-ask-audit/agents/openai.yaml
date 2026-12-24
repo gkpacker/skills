@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tell, Don’t Ask Audit"
+  short_description: "Locate decisions made outside the responsible owner"
+  default_prompt: "Use $tell-dont-ask-audit to locate decisions made outside the responsible owner and report the evidence."

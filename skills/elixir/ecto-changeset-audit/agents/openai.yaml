@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecto Changeset Audit"
+  short_description: "Review casting, validation and persistence errors"
+  default_prompt: "Use $ecto-changeset-audit to review casting, validation and persistence errors and report the evidence."

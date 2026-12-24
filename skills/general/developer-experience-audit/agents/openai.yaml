@@ -1,0 +1,4 @@
+interface:
+  display_name: "Developer Experience Audit"
+  short_description: "Trace friction from setup to the first verified change"
+  default_prompt: "Use $developer-experience-audit to trace friction from setup to the first verified change and report the evidence."

@@ -40,5 +40,4 @@ Then propose the smallest shared contract or retain the differences.
 Report source and caller locations, a counterexample to over-sharing, a
 migration unit, the expected reduction and the tests to keep. Hand context
 splits to `domain-boundary-audit` and
-workflow copies across transports to `entrypoint-centralization-audit` when
-installed. Do not report the same repair under two owners.
+workflow copies across transports to [entrypoint-centralization-audit](../entrypoint-centralization-audit/SKILL.md). Do not report the same repair under two owners.

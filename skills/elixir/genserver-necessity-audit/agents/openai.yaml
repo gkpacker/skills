@@ -1,0 +1,4 @@
+interface:
+  display_name: "GenServer Necessity Audit"
+  short_description: "Assess the need for a serialized process boundary"
+  default_prompt: "Use $genserver-necessity-audit to assess the need for a serialized process boundary and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Hygiene Audit"
+  short_description: "Review dependency use, scope and maintenance cost"
+  default_prompt: "Use $dependency-hygiene-audit to review dependency use, scope and maintenance cost and report the evidence."

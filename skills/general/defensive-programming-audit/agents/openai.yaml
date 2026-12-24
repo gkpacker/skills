@@ -1,0 +1,4 @@
+interface:
+  display_name: "Defensive Programming Audit"
+  short_description: "Check redundant guards and silent fallbacks"
+  default_prompt: "Use $defensive-programming-audit to check redundant guards and silent fallbacks and report the evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Configuration Audit"
+  short_description: "Trace effective settings across environments"
+  default_prompt: "Use $configuration-audit to trace effective settings across environments and report the evidence."

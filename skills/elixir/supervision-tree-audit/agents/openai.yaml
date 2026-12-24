@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supervision Tree Audit"
+  short_description: "Verify OTP restart scope and child dependencies"
+  default_prompt: "Use $supervision-tree-audit to verify OTP restart scope and child dependencies and report the evidence."

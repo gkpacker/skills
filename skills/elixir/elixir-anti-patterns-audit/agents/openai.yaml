@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elixir Anti-patterns Audit"
+  short_description: "Check Elixir code against documented anti-patterns"
+  default_prompt: "Use $elixir-anti-patterns-audit to check Elixir code against documented anti-patterns and report the evidence."

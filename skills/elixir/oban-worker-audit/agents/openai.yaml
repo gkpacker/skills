@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oban Worker Audit"
+  short_description: "Review job arguments, uniqueness and retry decisions"
+  default_prompt: "Use $oban-worker-audit to review job arguments, uniqueness and retry decisions and report the evidence."
