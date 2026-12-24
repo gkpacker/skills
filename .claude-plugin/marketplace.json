@@ -1,0 +1,21 @@
+{
+  "name": "gkpacker-skills",
+  "owner": { "name": "Gabriel Packer" },
+  "metadata": { "description": "Audit skills for software projects, general and Elixir" },
+  "plugins": [
+    {
+      "name": "general-code-audit",
+      "description": "Code audits for any stack, and audit-tree to run many in parallel",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/general"]
+    },
+    {
+      "name": "elixir-code-audit",
+      "description": "Code audits for Elixir, Phoenix, Ecto, Oban and the BEAM",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/elixir"]
+    }
+  ]
+}
