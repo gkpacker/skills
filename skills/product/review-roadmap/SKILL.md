@@ -7,7 +7,7 @@ description: "Review a roadmap or backlog and recommend what to build next, what
 
 End with one clear recommendation, not a ranked list of everything.
 
-1. **Gather.** Read AGENTS.md, CLAUDE.md, the product docs, planned and in-progress work, what shipped recently and user feedback. Find the sources for usage, conversion, retention and support volume. Without access to one, say which conclusion it weakens.
+1. **Gather.** Read AGENTS.md, CLAUDE.md, the product docs, planned and in-progress work, what shipped recently and user feedback. To read states, priorities and dependencies in the project's tracker, use [Work with any tracker](../plan-project/references/trackers.md). Find the sources for usage, conversion, retention and support volume. Without access to one, say which conclusion it weakens.
 2. **Weigh each candidate.**
    - **Impact:** the measured share of users affected, times how much it matters to them. Do not rank on an unmeasured impact as if it were known.
    - **Effort:** time to the first useful version, not to the full vision.

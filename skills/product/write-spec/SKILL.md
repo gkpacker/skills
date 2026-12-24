@@ -54,4 +54,4 @@ Check before you finish:
 - New personal data has a reason to collect it, a retention period and a deletion path.
 - A silent feature is not finished. If you cannot say how you will know it works, the spec is not ready.
 
-Return the spec in the conversation. Save it to the docs or the tracker only when the user asks. The next step is `plan-project`, when installed.
+Return the spec in the conversation. Save it to the docs or the tracker only when the user asks. To save it, use [Work with any tracker](../plan-project/references/trackers.md) to find where specs live. The next step is `plan-project`.

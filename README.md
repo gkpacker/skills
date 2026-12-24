@@ -1,6 +1,6 @@
 # Skills
 
-124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 5 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
+124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
@@ -9,7 +9,7 @@ There are four groups:
 - [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
 - [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
 - [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 5 skills to write tests, queries and data scripts, and to speed up a test suite.
-- [**Product**](#product) (`skills/product`): 5 skills to challenge ideas, write specs, cut scope, plan projects and review a roadmap, in any stack and with any tracker.
+- [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
 
 ## Install
 
@@ -318,10 +318,18 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 
 ## Product
 
+The skills find the tracker your project uses (Linear, Jira, GitHub Issues or another), map its fields and relate new tickets to existing ones.
+
+- **From an idea:** `product-manager` > `write-spec` > `cut-scope` > `plan-project`
+- **From an audit:** `audit-tree` or any audit > `plan-audit-fixes`
+
+Use only the steps you need.
+
 | Skill | What it does |
 |---|---|
 | [`product-manager`](skills/product/product-manager/SKILL.md) | Challenge a product idea and recommend what to build |
 | [`write-spec`](skills/product/write-spec/SKILL.md) | Turn an idea into a short spec with a first milestone |
 | [`cut-scope`](skills/product/cut-scope/SKILL.md) | Reduce a plan to the smallest version worth shipping |
 | [`plan-project`](skills/product/plan-project/SKILL.md) | Turn an agreed scope into milestones and ready tickets |
+| [`plan-audit-fixes`](skills/product/plan-audit-fixes/SKILL.md) | Turn audit findings into a short, ordered set of tickets |
 | [`review-roadmap`](skills/product/review-roadmap/SKILL.md) | Decide what to build next, defer and drop |
