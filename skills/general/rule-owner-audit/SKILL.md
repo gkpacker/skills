@@ -51,3 +51,5 @@ with its verdict, the reachable counterexample, the migration unit, the tests
 to keep, and the entry to add to the owner list. Hand transport copies of a
 whole workflow to [entrypoint-centralization-audit](../entrypoint-centralization-audit/SKILL.md) and
 matching code blocks with no rule behind them to `duplication-audit`.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

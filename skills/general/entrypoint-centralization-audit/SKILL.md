@@ -13,3 +13,5 @@ Read AGENTS.md, CLAUDE.md and the applicable project rules. Report by default. E
 4. Propose one application operation for the common sequence. Preserve actor context and atomicity. Avoid a shared wrapper with a flag for every channel. Route single duplicated predicates to `rule-owner-audit` and permission differences to `cross-surface-policy-audit`.
 
 Report the paths and source locations, first meaningful divergence, chosen owner and per-channel regression cases including one refusal without effects.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

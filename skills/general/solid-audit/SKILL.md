@@ -20,3 +20,5 @@ For each principle give evidence, one counterexample and a verdict (sound, chang
 - **Dependency inversion** - trace policy through the writer or provider. Place the decision in the domain, keep translations at the edge and retain direct calls to stable pure functions. Avoid injection used only by tests.
 
 Rank by user harm and cost of change. For each accepted repair give the owner, smallest migration, caller proof and one regression oracle. Hand graph accounting to [context-dependency-audit](../context-dependency-audit/SKILL.md) and avoid counting the same finding twice.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

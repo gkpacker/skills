@@ -12,3 +12,5 @@ Read AGENTS.md, CLAUDE.md and the applicable project rules. Report by default. E
 3. Construct a decision table for overlapping predicates. Try an early return, a named predicate or a split at a stable intermediate result. Preserve short-circuit effects, error precedence and cleanup. A flat exhaustive match may already be clearest.
 
 Report the source span, hardest path, facts carried across it, proposed shape and one distinguishing case for each changed branch. Avoid extractions that merely spread the same decisions across files.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.

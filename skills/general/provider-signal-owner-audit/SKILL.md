@@ -75,3 +75,5 @@ inventory, add the open copies to it.
 Do not change a stored value or reclassify history in a migration PR. A fix
 that changes which rows match ships with a production count of the affected
 rows in the PR description.
+
+When a repair moves, merges, splits or rewrites code, follow [safe-refactor.md](../audit-tree/references/safe-refactor.md): check the tests of each function it changes, and report what is wrong today separately from what the refactor helps.
