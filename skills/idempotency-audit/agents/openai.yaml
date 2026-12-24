@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idempotency Audit"
+  short_description: "Trace duplicate writes and effects across retries"
+  default_prompt: "Use $idempotency-audit to trace repeated requests and report which effects can happen twice."

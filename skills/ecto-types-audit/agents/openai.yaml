@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecto Types Audit"
+  short_description: "Verify Ecto cast, dump, load and equality contracts"
+  default_prompt: "Use $ecto-types-audit to verify Ecto cast, dump, load and equality contracts and report evidence and regression coverage."

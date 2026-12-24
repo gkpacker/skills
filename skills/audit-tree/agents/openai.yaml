@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Tree"
+  short_description: "Coordinate parallel audits and owned implementation"
+  default_prompt: "Use $audit-tree to run the engineering audits with my selected models, fast tier and implementation mode."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BEAM Performance Audit"
+  short_description: "Measure copies, retained binaries and repeated work"
+  default_prompt: "Use $beam-performance-audit to measure copies, retained binaries and repeated work and report evidence and regression coverage."

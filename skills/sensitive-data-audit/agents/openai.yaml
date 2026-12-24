@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sensitive Data Audit"
+  short_description: "Trace secrets across inspection, logs and encoders"
+  default_prompt: "Use $sensitive-data-audit to trace secrets across inspection, logs and encoders and report evidence and regression coverage."

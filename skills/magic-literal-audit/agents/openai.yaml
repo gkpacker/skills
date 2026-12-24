@@ -1,0 +1,4 @@
+interface:
+  display_name: "Magic Literal Audit"
+  short_description: "Find magic strings and numbers and give each a named owner"
+  default_prompt: "Use $magic-literal-audit to find repeated string literals, closed sets kept as strings and unnamed numbers, and report owners and repairs."

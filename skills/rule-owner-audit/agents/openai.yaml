@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rule Owner Audit"
+  short_description: "Find business rules decided in more than one place"
+  default_prompt: "Use $rule-owner-audit to find business predicates and literal lists with more than one owner and report drift, owners and repairs."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Query Plan Audit"
+  short_description: "Separate PostgreSQL planning, scans and execution costs"
+  default_prompt: "Use $query-plan-audit to separate PostgreSQL planning, scans and execution costs and report evidence."

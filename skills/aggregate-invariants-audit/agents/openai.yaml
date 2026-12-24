@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aggregate Invariants Audit"
+  short_description: "Audit consistency owners and transaction limits"
+  default_prompt: "Use $aggregate-invariants-audit to trace a workflow and identify its consistency owner, invariants, transaction boundaries, and proof gaps."

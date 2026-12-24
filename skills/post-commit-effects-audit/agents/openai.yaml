@@ -1,0 +1,4 @@
+interface:
+  display_name: "Post-Commit Effects Audit"
+  short_description: "Find side effects that run before the commit or are lost after it"
+  default_prompt: "Use $post-commit-effects-audit to audit the requested area and report findings, owners, repairs and proof."

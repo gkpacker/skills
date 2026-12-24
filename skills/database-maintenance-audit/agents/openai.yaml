@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Maintenance Audit"
+  short_description: "Inspect pruning, retention and database maintenance costs"
+  default_prompt: "Use $database-maintenance-audit to inspect pruning, retention and database maintenance costs and report evidence."

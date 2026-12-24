@@ -1,0 +1,4 @@
+interface:
+  display_name: "Page Accessibility Audit"
+  short_description: "Check a whole page for keyboard, focus, names, contrast and motion"
+  default_prompt: "Use $page-accessibility-audit to audit the requested area and report findings, owners, repairs and proof."

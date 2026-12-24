@@ -1,0 +1,4 @@
+interface:
+  display_name: "Metaprogramming Audit"
+  short_description: "Review macros, guards and compile-time resources"
+  default_prompt: "Use $metaprogramming-audit to review macros, guards and compile-time resources and report evidence and regression coverage."

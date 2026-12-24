@@ -1,0 +1,4 @@
+interface:
+  display_name: "Query Budget Audit"
+  short_description: "Check SQL growth limits for requests and workers"
+  default_prompt: "Use $query-budget-audit to check SQL growth limits for requests and workers and report evidence."

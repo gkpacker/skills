@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elixir Polymorphism Audit"
+  short_description: "Choose protocols, behaviours or explicit clauses"
+  default_prompt: "Use $elixir-polymorphism-audit to choose protocols, behaviours or explicit clauses and report evidence and regression coverage."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "I18n Completeness Audit"
+  short_description: "Find untranslated, hard-coded and locale-unsafe copy across surfaces"
+  default_prompt: "Use $i18n-completeness-audit to audit the requested area and report findings, owners, repairs and proof."

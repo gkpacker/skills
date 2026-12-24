@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Contract Audit"
+  short_description: "Audit public domain APIs and caller contracts"
+  default_prompt: "Use $domain-contract-audit to inspect a domain API and classify its public operations, internal details, compatibility obligations, and proof gaps."

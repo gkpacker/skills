@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Coupling Audit"
+  short_description: "Find hidden coupling, hotspots and costly decisions in Git"
+  default_prompt: "Use $change-coupling-audit to audit the requested area and report findings, evidence and the smallest repairs."

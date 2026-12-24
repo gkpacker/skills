@@ -1,0 +1,4 @@
+interface:
+  display_name: "Operability Audit"
+  short_description: "Check that failures are logged, measured, alerted and diagnosable"
+  default_prompt: "Use $operability-audit to audit the requested area and report findings, owners, repairs and proof."

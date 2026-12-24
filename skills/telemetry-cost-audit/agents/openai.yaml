@@ -1,0 +1,4 @@
+interface:
+  display_name: "Telemetry Cost Audit"
+  short_description: "Measure handler overhead, series growth and exporter drains"
+  default_prompt: "Use $telemetry-cost-audit to measure handler overhead, series growth and exporter drains and report evidence."

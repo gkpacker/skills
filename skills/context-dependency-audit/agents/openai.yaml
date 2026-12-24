@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Dependency Audit"
+  short_description: "Trace cycles and access to private domain modules"
+  default_prompt: "Use $context-dependency-audit to trace cycles and access to private domain modules and report evidence, exceptions and the smallest safe repair."

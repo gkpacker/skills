@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shared Abstraction Audit"
+  short_description: "Find missing shared concepts and oversized test doubles"
+  default_prompt: "Use $abstraction-audit to audit missing shared concepts, oversized dependencies and narrow test doubles and report evidence, exceptions and scoped repairs."

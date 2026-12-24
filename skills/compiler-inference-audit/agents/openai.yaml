@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compiler Inference Audit"
+  short_description: "Review compiler inference and unreachable clauses"
+  default_prompt: "Use $compiler-inference-audit to review compiler inference and unreachable clauses and report evidence and regression coverage."

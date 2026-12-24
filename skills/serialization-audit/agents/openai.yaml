@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serialization Audit"
+  short_description: "Measure encoded payload sizes and serialization costs"
+  default_prompt: "Use $serialization-audit to measure encoded payload sizes and serialization costs and report evidence."

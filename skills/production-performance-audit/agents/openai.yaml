@@ -1,0 +1,4 @@
+interface:
+  display_name: "Production Performance Audit"
+  short_description: "Rank APM costs and compare deployed versions"
+  default_prompt: "Use $production-performance-audit to rank APM costs and compare deployed versions and report evidence."

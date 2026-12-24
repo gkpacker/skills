@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repeated Read Audit"
+  short_description: "Trace duplicate reads within an operation"
+  default_prompt: "Use $repeated-read-audit to audit equivalent reads and repeated work within a request, event or job and report evidence, exceptions and scoped repairs."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Runtime Query Audit"
+  short_description: "Measure SQL fan-out and repeated reads per operation"
+  default_prompt: "Use $runtime-query-audit to measure SQL fan-out and repeated reads per operation and report evidence."

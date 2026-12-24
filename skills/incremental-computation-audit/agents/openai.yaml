@@ -1,0 +1,4 @@
+interface:
+  display_name: "Incremental Computation Audit"
+  short_description: "Bound recomputation across windows, backfills and retries"
+  default_prompt: "Use $incremental-computation-audit to identify repeated work across windows and verify retry safety."

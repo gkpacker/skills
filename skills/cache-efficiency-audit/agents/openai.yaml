@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cache Efficiency Audit"
+  short_description: "Measure misses, expiry, invalidation and duplicate loads"
+  default_prompt: "Use $cache-efficiency-audit to measure misses, expiry, invalidation and duplicate loads and report evidence."

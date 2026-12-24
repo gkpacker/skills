@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aggregate Batching Audit"
+  short_description: "Batch totals across periods and categories"
+  default_prompt: "Use $aggregate-batching-audit to identify which aggregate totals can share a query and report evidence."

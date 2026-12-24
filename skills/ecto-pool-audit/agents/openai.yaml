@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecto Pool Audit"
+  short_description: "Separate Ecto checkout wait from database and decode time"
+  default_prompt: "Use $ecto-pool-audit to separate Ecto checkout wait from database and decode time and report evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elixir Types Audit"
+  short_description: "Check value objects, typespecs and opaque boundaries"
+  default_prompt: "Use $elixir-types-audit to check value objects, typespecs and opaque boundaries and report evidence and regression coverage."

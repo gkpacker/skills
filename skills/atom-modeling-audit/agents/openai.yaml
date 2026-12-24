@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atom Modeling Audit"
+  short_description: "Choose strings, closed atom types and Ecto enums"
+  default_prompt: "Use $atom-modeling-audit to choose strings, closed atom types and Ecto enums and report evidence."

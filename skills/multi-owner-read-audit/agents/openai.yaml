@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-owner Read Audit"
+  short_description: "Find reads repeated across the owners of one operation"
+  default_prompt: "Use $multi-owner-read-audit to audit operations that ask several owners for repeated reads and per-item queries, and report counts, exceptions and scoped repairs."

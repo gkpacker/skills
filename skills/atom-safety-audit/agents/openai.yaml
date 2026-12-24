@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atom Safety Audit"
+  short_description: "Trace atom creation and validate external input"
+  default_prompt: "Use $atom-safety-audit to trace atom creation and validate external input and report evidence."

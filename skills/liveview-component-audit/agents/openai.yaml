@@ -1,0 +1,4 @@
+interface:
+  display_name: "LiveView Component Audit"
+  short_description: "Audit LiveView controls, contracts, and Storybook coverage"
+  default_prompt: "Use $liveview-component-audit to inspect the selected UI, map shared owners for reusable controls, audit Storybook coverage, and report evidence and scoped repairs."

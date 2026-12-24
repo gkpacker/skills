@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dead Code Audit"
+  short_description: "Check unused exports, delegates and test-only APIs"
+  default_prompt: "Use $dead-code-audit to identify unused code, verify dynamic consumers and report safe removals separately from uncertain candidates."

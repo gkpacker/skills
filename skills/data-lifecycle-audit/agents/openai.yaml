@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Lifecycle Audit"
+  short_description: "Audit erasure, reset, retention, and queued work"
+  default_prompt: "Use $data-lifecycle-audit to trace a data lifecycle across storage, providers, and queued work and report gaps with evidence."

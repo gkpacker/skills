@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cross-Surface Policy Audit"
+  short_description: "Compare permissions and outcomes across customer surfaces"
+  default_prompt: "Use $cross-surface-policy-audit to compare permissions and outcomes across customer surfaces and report evidence, exceptions and the smallest safe repair."

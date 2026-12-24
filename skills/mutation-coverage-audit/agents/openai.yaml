@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mutation Coverage Audit"
+  short_description: "Find surviving mutants and missing owner test paths"
+  default_prompt: "Use $mutation-coverage-audit to find surviving mutants and missing owner test paths and report evidence and regression coverage."

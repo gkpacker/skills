@@ -1,0 +1,4 @@
+interface:
+  display_name: "OTP Reliability Audit"
+  short_description: "Check process ownership, timeouts and stale messages"
+  default_prompt: "Use $otp-reliability-audit to check process ownership, timeouts and stale messages and report evidence and regression coverage."

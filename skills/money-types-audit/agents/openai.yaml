@@ -1,0 +1,4 @@
+interface:
+  display_name: "Money Types Audit"
+  short_description: "Trace amounts, currencies, signs and units in types"
+  default_prompt: "Use $money-types-audit to trace amounts, currencies, signs and units in types and report evidence and regression coverage."

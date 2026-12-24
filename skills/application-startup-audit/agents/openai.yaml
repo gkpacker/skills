@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Startup Audit"
+  short_description: "Separate compilation, application boot and readiness"
+  default_prompt: "Use $application-startup-audit to separate compilation, application boot and readiness and report evidence."

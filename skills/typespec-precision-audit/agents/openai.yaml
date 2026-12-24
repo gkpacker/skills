@@ -1,0 +1,4 @@
+interface:
+  display_name: "Typespec Precision Audit"
+  short_description: "Replace vague contracts with verified domain shapes"
+  default_prompt: "Use $typespec-precision-audit to replace vague contracts with verified domain shapes and report evidence and regression coverage."

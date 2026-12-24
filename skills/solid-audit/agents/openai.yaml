@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOLID Audit"
+  short_description: "Assess SOLID principles in Elixir modules and workflows"
+  default_prompt: "Use $solid-audit to assess SOLID principles in Elixir modules and workflows and report evidence, exceptions and the smallest safe repair."

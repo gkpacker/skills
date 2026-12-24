@@ -1,0 +1,4 @@
+interface:
+  display_name: "Typespec Coverage Audit"
+  short_description: "Find missing and removed public Elixir specs"
+  default_prompt: "Use $typespec-coverage-audit to find missing and removed public Elixir specs and report evidence and regression coverage."

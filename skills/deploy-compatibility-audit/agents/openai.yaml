@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Compatibility Audit"
+  short_description: "Check that old and new code can run together during a rolling deploy"
+  default_prompt: "Use $deploy-compatibility-audit to audit the requested area and report findings, owners, repairs and proof."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Process Pressure Audit"
+  short_description: "Measure BEAM queue pressure and active process work"
+  default_prompt: "Use $process-pressure-audit to measure BEAM queue pressure and active process work and report evidence."

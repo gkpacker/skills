@@ -1,0 +1,4 @@
+interface:
+  display_name: "External Call Resilience Audit"
+  short_description: "Check timeouts, retries, idempotency and failure paths of provider calls"
+  default_prompt: "Use $external-call-resilience-audit to audit the requested area and report findings, owners, repairs and proof."

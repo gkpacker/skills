@@ -1,0 +1,45 @@
+[
+  {
+    "id": "t1",
+    "fix_commit": "<fix-commit-sha-1>",
+    "prompt": "example-tasks/cancel-releases-stock.md",
+    "revert_paths": [
+      "lib",
+      "docs",
+      "test"
+    ],
+    "probe_files": [
+      "test/my_app/orders/cancel_releases_stock_test.exs"
+    ],
+    "probe_tests": [
+      "cancelling a paid order returns its items to stock",
+      "cancelling the same order twice returns the items once",
+      "a shipped order cannot be cancelled and keeps the stock"
+    ],
+    "regress": [
+      "test/my_app/orders_test.exs",
+      "test/my_app/inventory_test.exs"
+    ]
+  },
+  {
+    "id": "t2",
+    "fix_commit": "<fix-commit-sha-2>",
+    "prompt": "example-tasks/report-net-sales.md",
+    "revert_paths": [
+      "lib",
+      "docs",
+      "test"
+    ],
+    "probe_files": [
+      "test/my_app/reports/net_sales_test.exs",
+      "test/my_app_web/live/sales_live_test.exs"
+    ],
+    "probe_tests": [
+      "a refund lowers net sales and leaves gross sales unchanged",
+      "the sales page charts each day's net sales"
+    ],
+    "regress": [
+      "test/my_app/reports_test.exs"
+    ]
+  }
+]

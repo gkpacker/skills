@@ -1,0 +1,4 @@
+interface:
+  display_name: "LiveView Runtime Audit"
+  short_description: "Measure connected LiveView events and process lifetime"
+  default_prompt: "Use $liveview-runtime-audit to measure connected LiveView events and process lifetime and report evidence."

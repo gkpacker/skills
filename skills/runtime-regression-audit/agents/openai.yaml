@@ -1,0 +1,4 @@
+interface:
+  display_name: "Runtime Regression Audit"
+  short_description: "Compare runtime budgets and outputs on matched inputs"
+  default_prompt: "Use $runtime-regression-audit to compare runtime budgets and outputs on matched inputs and report evidence."

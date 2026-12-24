@@ -1,0 +1,4 @@
+interface:
+  display_name: "Authorization Scope Audit"
+  short_description: "Audit tenant scope and operation permissions"
+  default_prompt: "Use $authorization-scope-audit to trace a capability across its entrypoints and report authorization gaps with evidence."

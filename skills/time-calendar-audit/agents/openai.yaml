@@ -1,0 +1,4 @@
+interface:
+  display_name: "Time and Calendar Audit"
+  short_description: "Find wrong-day and wrong-window errors in date logic"
+  default_prompt: "Use $time-calendar-audit to audit the requested area and report findings, owners, repairs and proof."

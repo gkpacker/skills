@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Boundary Audit"
+  short_description: "Audit domain cohesion and context ownership"
+  default_prompt: "Use $domain-boundary-audit to assess a Phoenix context and propose boundaries grounded in callers, invariants, and data ownership."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Map Audit"
+  short_description: "Classify subdomains and relationships between contexts"
+  default_prompt: "Use $context-map-audit to audit the requested area and report findings, evidence and the smallest repairs."

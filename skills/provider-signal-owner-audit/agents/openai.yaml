@@ -1,0 +1,4 @@
+interface:
+  display_name: "Provider Signal Owner Audit"
+  short_description: "Find drifted copies of provider payload parsing"
+  default_prompt: "Use $provider-signal-owner-audit to find provider payload interpretations implemented in more than one module and propose one owner for each."

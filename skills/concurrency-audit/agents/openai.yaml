@@ -1,0 +1,4 @@
+interface:
+  display_name: "Concurrency Audit"
+  short_description: "Find lost updates and check-then-act races between concurrent actors"
+  default_prompt: "Use $concurrency-audit to audit the requested area and report findings, owners, repairs and proof."

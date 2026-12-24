@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Readability Audit"
+  short_description: "Find misleading names, flags, call order and comments"
+  default_prompt: "Use $code-readability-audit to audit the requested area and report findings, evidence and the smallest repairs."

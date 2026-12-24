@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schema Responsibility Audit"
+  short_description: "Find schemas and facades that hold logic of other modules"
+  default_prompt: "Use $schema-responsibility-audit to classify the functions of large schemas and facades and report the clusters to move and their owners."

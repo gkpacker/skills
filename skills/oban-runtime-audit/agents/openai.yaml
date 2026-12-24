@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oban Runtime Audit"
+  short_description: "Compare job backlog, wait time, retries and run duration"
+  default_prompt: "Use $oban-runtime-audit to compare job backlog, wait time, retries and run duration and report evidence."

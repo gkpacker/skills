@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dialyzer Suppressions Audit"
+  short_description: "Review Dialyzer exclusions and stale warning filters"
+  default_prompt: "Use $dialyzer-suppressions-audit to review Dialyzer exclusions and stale warning filters and report evidence and regression coverage."

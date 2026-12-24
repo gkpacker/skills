@@ -1,0 +1,4 @@
+interface:
+  display_name: "Invalid States Audit"
+  short_description: "Check constructors and impossible domain states"
+  default_prompt: "Use $invalid-states-audit to check constructors and impossible domain states and report evidence and regression coverage."

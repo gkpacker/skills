@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Retention Audit"
+  short_description: "Trace memory growth to process, ETS and cache lifetimes"
+  default_prompt: "Use $memory-retention-audit to trace memory growth to process, ETS and cache lifetimes and report evidence."

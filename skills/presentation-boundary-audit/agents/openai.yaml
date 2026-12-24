@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Boundary Audit"
+  short_description: "Find text, formatting and URLs built inside the domain"
+  default_prompt: "Use $presentation-boundary-audit to find domain code that builds text, formatted values or URLs and report the kind each should return."

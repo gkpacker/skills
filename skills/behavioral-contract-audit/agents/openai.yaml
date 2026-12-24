@@ -1,0 +1,4 @@
+interface:
+  display_name: "Behavioral Contract Audit"
+  short_description: "Compare observable guarantees of interchangeable adapters"
+  default_prompt: "Use $behavioral-contract-audit to compare observable guarantees of interchangeable adapters and report evidence, exceptions and the smallest safe repair."
