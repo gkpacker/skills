@@ -37,7 +37,7 @@ For another tracker, fill in the same rows from what it offers.
 
 - Match by meaning, not by name. A Jira "project" is usually a container for a whole team, not one outcome.
 - Map states by what they promise: uncommitted, committed, active, in review, done, canceled.
-- Convert estimates to the team's scale. Do not write points into a field that holds hours.
+- Convert estimates to the team's scale. Do not write points into a field that holds hours. When the team has estimates turned off, use the last column.
 - Reuse existing labels and fields. Do not create a label, field, state or type unless the user agrees.
 - When a concept has no equivalent, use the last column and say so in the preview.
 
@@ -45,7 +45,7 @@ Show the mapping in the preview when a concept is missing or the match is not ob
 
 ## 4. Relate the tickets
 
-Search open and recently closed tickets by behavior, file, module and error, not only by title. Then choose the relation:
+Search open and recently closed tickets by behavior, file, module and error, not only by title. Keep it cheap: run one or two searches per planned ticket, ask only for id, title and state, and open only the likely matches. Then choose the relation:
 
 | Situation | Relation |
 |---|---|
