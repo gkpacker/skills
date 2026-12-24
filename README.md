@@ -1,18 +1,21 @@
 # Skills
 
-124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, and 6 product management skills.
+Audit, product and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
 
-They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask.
+124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 5 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
-There are three groups:
+They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
-- [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
+There are four groups:
+
+- [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
 - [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
+- [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 5 skills to write tests, queries and data scripts, and to speed up a test suite.
 - [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
 
 ## Install
 
-In an Elixir project, install the general and Elixir groups: the Elixir skills refer to general ones. In any other project, install the general group. The product group works alone. Skill descriptions use context in every session.
+In an Elixir project, install the general and Elixir groups: the Elixir skills refer to general ones. In any other project, install the general group. The Elixir engineering and product groups work alone. Skill descriptions use context in every session.
 
 ### Claude Code
 
@@ -20,6 +23,7 @@ In an Elixir project, install the general and Elixir groups: the Elixir skills r
 /plugin marketplace add gkpacker/skills
 /plugin install general-code-audit@gkpacker-skills
 /plugin install elixir-code-audit@gkpacker-skills
+/plugin install elixir-engineering@gkpacker-skills
 /plugin install product-management@gkpacker-skills
 ```
 
@@ -40,10 +44,11 @@ Or install the skills in your project with the command below and commit the file
 ```sh
 npx skills add gkpacker/skills                                             # all groups
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/general  # general only
+npx skills add https://github.com/gkpacker/skills/tree/main/skills/elixir-engineering  # Elixir engineering only
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/product  # product only
 ```
 
-You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general`, `elixir` and `product`, not the groups themselves, and keep them side by side: some skills use files from others.
+You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general`, `elixir`, `elixir-engineering` and `product`, not the groups themselves, and keep them side by side: some skills use files from others.
 
 ## Use
 
@@ -233,6 +238,7 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 | Skill | What it checks |
 |---|---|
 | [`agent-text-audit`](skills/general/agent-text-audit/SKILL.md) | Agent instructions that cost context without changing behavior |
+| [`install-code-rules`](skills/general/install-code-rules/SKILL.md) | Not an audit: writes the few path-scoped agent rules a repository needs |
 
 ### Orchestration
 
@@ -301,6 +307,16 @@ Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to 
 | Skill | What it checks |
 |---|---|
 | [`ecto-sandbox-audit`](skills/elixir/ecto-sandbox-audit/SKILL.md) | Verify SQL Sandbox ownership across test processes |
+
+## Elixir engineering
+
+| Skill | What it does |
+|---|---|
+| [`design-elixir-tests`](skills/elixir-engineering/design-elixir-tests/SKILL.md) | Design focused, durable ExUnit tests at the right layer |
+| [`speed-up-exunit-suite`](skills/elixir-engineering/speed-up-exunit-suite/SKILL.md) | Profile, speed up and stabilize ExUnit tests in rounds |
+| [`graphql-operation-contract-tests`](skills/elixir-engineering/graphql-operation-contract-tests/SKILL.md) | Test Absinthe operations with one client-shaped document each |
+| [`composable-queries`](skills/elixir-engineering/composable-queries/SKILL.md) | Build Ecto reads as pipelines of small, named steps |
+| [`iex-scripts`](skills/elixir-engineering/iex-scripts/SKILL.md) | Write safe IEx scripts for data repairs and backfills |
 
 ## Product
 

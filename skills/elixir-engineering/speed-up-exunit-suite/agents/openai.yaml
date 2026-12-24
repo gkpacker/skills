@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speed Up ExUnit Suite"
+  short_description: "Profile, speed up and stabilize ExUnit tests in rounds"
+  default_prompt: "Use $speed-up-exunit-suite to find the slowest tests, fix one cause at a time and verify the gain."

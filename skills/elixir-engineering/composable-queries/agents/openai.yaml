@@ -1,0 +1,4 @@
+interface:
+  display_name: "Composable Queries"
+  short_description: "Build a Queries module read as a pipeline of named steps"
+  default_prompt: "Use $composable-queries to split this query into root, scope, filter, join-guard, and terminal steps in its Queries module."

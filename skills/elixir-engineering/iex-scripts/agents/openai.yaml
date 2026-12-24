@@ -1,0 +1,4 @@
+interface:
+  display_name: "IEx Scripts"
+  short_description: "Write safe IEx scripts for data repairs and backfills"
+  default_prompt: "Use $iex-scripts to write a preview and a bounded repair for this data problem."
