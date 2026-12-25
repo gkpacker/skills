@@ -12,7 +12,7 @@ rg -n 'defstruct|@enforce_keys|@opaque|@type(p)? t |def (new|around)\(' lib
 rg -n '%MyApp\.PriceRange\{|PriceRange\.' lib test   # repeat for each type under review
 ```
 
-1. Enumerate construction paths, units, fields, optional states, callback returns and matching callers. Compare specs to actual reachable values, including nil, unloaded associations and errors. Remember that required keys do not validate values.
+1. Enumerate construction paths, units, fields, optional states, callback returns and matching callers. Compare specs to actual reachable values, including nil, unloaded associations and errors. Remember that required keys allow nil and do not validate values. Use `nil-contract-audit` to review `| nil` across a scope.
 2. Use @opaque only for a representation private to the owner. Search aliases, direct field access, literals, pattern matches and tests. Keep structs transparent where callers must inspect fields. Avoid accessors added just to hide a map.
 3. Exercise constructors and decisions at the public boundary with adjacent valid and invalid values. Keep type checks in CI and distinguish static guarantees from runtime validation. Route storage transformations to ecto-types-audit.
 

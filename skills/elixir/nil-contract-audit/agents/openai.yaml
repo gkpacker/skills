@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nil Contract Audit"
+  short_description: "Find types that allow or deny nil without evidence"
+  default_prompt: "Use $nil-contract-audit to find types that allow or deny nil without evidence and report evidence and regression coverage."
