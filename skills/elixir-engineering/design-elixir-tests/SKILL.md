@@ -6,7 +6,7 @@ description: "Design, write, review and repair focused ExUnit tests for Elixir a
 # Design Elixir Tests
 
 Create the smallest durable test that proves the owned behavior. The project's own test rules win
-over this skill. The policy behind it is in [references/test-quality.md](references/test-quality.md).
+over this skill. The policy behind it is in [references/test-quality.md](references/test-quality.md). To write tests first, or when a test is hard to write, read [references/tdd-principles.md](references/tdd-principles.md).
 
 ## Establish the contract
 

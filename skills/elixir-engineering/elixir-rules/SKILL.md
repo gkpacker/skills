@@ -41,6 +41,8 @@ Read the core rules below for every change. Then open only the references that m
 | A LiveView form | [LiveView forms](references/liveview-forms.md) |
 | Flash messages from a LiveComponent | [LiveComponent flash](references/live-component-flash.md) |
 | Fixtures, factories, or async tests with unique keys | [Shared unique keys](references/test-shared-unique-keys.md) |
+| A rule with boundaries, or a test that is hard to write | [Decisions and effects](references/decisions-and-effects.md) |
+| A mock, stub or fake | [Test doubles](references/test-doubles.md) |
 | Tests or functions that depend on today or now | [Explicit dates in tests](references/pin-today-test-seam.md) |
 | Code that fails on warnings, Dialyzer, Credo, or Sobelow | [Antipatterns](references/elixir-antipatterns.md) |
 

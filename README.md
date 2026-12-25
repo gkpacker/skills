@@ -2,14 +2,14 @@
 
 Audit, product and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
 
-124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
+126 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
 There are four groups:
 
-- [**General**](#general) (`skills/general`): 99 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
-- [**Elixir**](#elixir) (`skills/elixir`): 25 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
+- [**General**](#general) (`skills/general`): 100 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
+- [**Elixir**](#elixir) (`skills/elixir`): 26 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
 - [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 10 skills: engineering rules, tests, queries, data scripts, a faster test suite and step-by-step refactors.
 - [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
 
@@ -69,7 +69,7 @@ python3 <skill-dir>/scripts/launch.py --audit-only --skills elixir --max-agents 
 python3 <skill-dir>/scripts/launch.py --audit-only --skills all --max-agents 8 --dry-run
 ```
 
-The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both audit groups or `elixir` for the 25 specialized audits alone.
+The `general` group includes `solid-audit`, `duplication-audit` and `magic-literal-audit`. If you previously invoked them through Claude Code's Elixir plugin, switch to the `general-code-audit:` prefix. Select `all` for both audit groups or `elixir` for the 26 specialized audits alone.
 
 Each audit in `audit-tree` uses one agent. Start with a few. Use `--dry-run` to preview the selection and `--max-agents` to limit concurrent agents. This limit does not reduce the number of audits selected.
 
@@ -218,6 +218,7 @@ The report separates what is wrong today from what a refactor would help. For ea
 | [`test-isolation-audit`](skills/general/test-isolation-audit/SKILL.md) | Trace state leaks and order-dependent tests |
 | [`flaky-test-audit`](skills/general/flaky-test-audit/SKILL.md) | Diagnose inconsistent outcomes on the same revision |
 | [`mocking-audit`](skills/general/mocking-audit/SKILL.md) | Check test doubles against real collaborator behavior |
+| [`test-design-feedback-audit`](skills/general/test-design-feedback-audit/SKILL.md) | Read hard-to-write tests as evidence about the design |
 | [`test-pyramid-audit`](skills/general/test-pyramid-audit/SKILL.md) | Review coverage distribution across test layers |
 | [`test-performance-audit`](skills/general/test-performance-audit/SKILL.md) | Attribute suite time to setup, work and waiting |
 | [`contract-testing-audit`](skills/general/contract-testing-audit/SKILL.md) | Check consumer expectations against provider behavior |
@@ -309,6 +310,7 @@ The report separates what is wrong today from what a refactor would help. For ea
 | Skill | What it checks |
 |---|---|
 | [`ecto-sandbox-audit`](skills/elixir/ecto-sandbox-audit/SKILL.md) | Verify SQL Sandbox ownership across test processes |
+| [`exunit-assertion-audit`](skills/elixir/exunit-assertion-audit/SKILL.md) | Find ExUnit tests that pass without checking their promise |
 
 ## Elixir engineering
 
