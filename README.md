@@ -4,6 +4,8 @@ Audit, product and engineering skills for coding agents. Most work in any langua
 
 124 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
+`find-skill-or-rule`, in the general group, tells you which skill, rule or check already covers a subject and what it misses.
+
 They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
 There are four groups:
@@ -57,6 +59,8 @@ Ask for a skill by name:
 > Use `domain-language-audit` on the orders context.
 
 > Use `product-manager`: should we build shared carts?
+
+> Use `find-skill-or-rule`: do we have an audit or a rule for atomic writes?
 
 To run several, use the `audit-tree` skill. With the Codex CLI installed, there is also a command:
 
@@ -241,6 +245,7 @@ The report separates what is wrong today from what a refactor would help. For ea
 |---|---|
 | [`agent-text-audit`](skills/general/agent-text-audit/SKILL.md) | Agent instructions that cost context without changing behavior |
 | [`install-code-rules`](skills/general/install-code-rules/SKILL.md) | Not an audit: writes the few path-scoped agent rules a repository needs |
+| [`find-skill-or-rule`](skills/general/find-skill-or-rule/SKILL.md) | Not an audit: tells you which skill, rule or check covers a subject, and which cases it misses |
 
 ### Orchestration
 

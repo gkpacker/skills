@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Skill or Rule"
+  short_description: "Check what already covers a subject and what it misses"
+  default_prompt: "Use $find-skill-or-rule to check whether a skill, audit or rule already covers this subject."
