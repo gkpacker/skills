@@ -41,6 +41,7 @@ A committed dump can be older than the migrations: look up an `open` column, or 
    - A pattern warning on line 1 is in generated code: look for an `and`, `or`, `if` or `match?/2` that still tests the field.
    - A function that reads some keys of any map keeps a map type with those keys. `t()` there rejects the projections that its callers send.
    - Typed mocks and test seams reject a partial struct, so build a full row with the factory. Run the tests of every literal and `struct!/2` call of a struct that gains a required key.
+   - Some projects record counts of old patterns, such as private functions per module, and a test compares them. A deleted branch lowers a count, so write the new baseline in the same change.
 4. Keep the result with a test instead of prose: compare each compiled `t()` (`Code.Typespec.fetch_types/1`, an undocumented API) with the nullable columns of the migrated test database (`information_schema.columns`), and list the exceptions by name.
 
 Report the owner, caller, evidence, impact, smallest justified change and regression proof. Separate verified findings from candidates and name any checks left to CI. Use `typespec-precision-audit` for `map()`, `term()` and missing structs, and `elixir-types-audit` for opaque types and value objects.
