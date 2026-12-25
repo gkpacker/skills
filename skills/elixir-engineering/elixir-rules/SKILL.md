@@ -31,6 +31,7 @@ Read the core rules below for every change. Then open only the references that m
 | A context, service, or repository that writes | [Writes and effects](references/writes-and-effects.md), [domain values](references/domain-values.md) |
 | Queries, preloads, or data loading | [Ecto reads](references/ecto-reads.md) |
 | A max, count, or sum per parent row | [Correlated aggregate joins](references/correlated-aggregate-joins.md) |
+| A struct, an Ecto schema, or a typespec | [Nilable types](references/nilable-types.md) |
 | Data that belongs to a tenant, or any id from a client | [Tenant scoping](references/tenant-scoping.md) |
 | A migration | [Migration safety](references/migration-safety.md), [rolling deploys](references/rolling-deploys.md) |
 | Job arguments, cached structs, messages, or a public API | [Rolling deploys](references/rolling-deploys.md) |

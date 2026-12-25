@@ -45,10 +45,13 @@ function whose spec states the real shape.
 
 ## Public schema types must exist
 
-Define `@type t :: %__MODULE__{}` on an Ecto schema before callers write
-`Schema.t()` in a spec. Ecto does not generate it; a missing type produces
-cascading Dialyzer `unknown_type` failures. The same applies to any module: before
-you write `Module.t()` in a `@spec`, confirm that `Module` declares `@type t`.
+Declare `t()` on an Ecto schema before callers write `Schema.t()` in a spec. Ecto
+does not generate it; a missing type produces cascading Dialyzer `unknown_type`
+failures. The same applies to any module: before you write `Module.t()` in a
+`@spec`, confirm that `Module` declares `@type t`.
+List every field in it. `@type t :: %__MODULE__{}` compiles, but a field that it
+omits has the type `term()`, so Dialyzer accepts any use of that field.
+[Nilable types](nilable-types.md) says which fields allow nil.
 Do not write `%Module{}` in a spec instead; Credo rejects a struct in `@spec`.
 Run Credo again after every follow-up fix, not only before the first push.
 
@@ -57,8 +60,19 @@ Run Credo again after every follow-up fix, not only before the first push.
 Do not build `%User{id: user_id}` (or another schema with only some fields) to
 call a function whose spec is `User.t()`. Dialyzer treats the partial struct as a
 contract break and marks the caller `no_return`. Query by the id you already
-have, or add a binary-id entry point on the owner. Factory code that accepts
-unsaved structs with a nil `id` gets a fixture type, not the persisted `t()`.
+have, or add a binary-id entry point on the owner.
+
+A function that takes or returns a struct before its insert needs a second type,
+such as `@type built :: %__MODULE__{}`, not the persisted `t()`. Write it in every
+function that the struct reaches, private ones too. One `t()` further down cancels
+it, and Dialyzer then reports `no_return` or a dead nil clause in the callers. Fix
+the innermost spec first; the other warnings disappear with it.
+
+## A pattern warning on line 1
+
+Dialyzer reports `pattern_match` on line 1 of a file when the dead branch is in
+code that a macro generated. After a type stops allowing nil, look in that file for
+an `and`, `or`, `if`, or `match?/2` that still tests the field for nil.
 
 ## Closed map specs on partial matches
 
