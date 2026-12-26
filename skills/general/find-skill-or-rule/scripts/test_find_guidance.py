@@ -128,6 +128,14 @@ class FindGuidanceTest(unittest.TestCase):
         self.assertIn("check: 12 of 12 match", out)
         self.assertEqual(out.count("test/architecture/commit_"), 10)
 
+    def test_sees_the_check_scripts_and_the_mix_tasks_that_audit(self):
+        self.write(self.repo / "bin/check-commit-names", "#!/bin/sh\n# Refuses a commit with a personal name\n")
+        self.write(self.repo / "bin/setup", "#!/bin/sh\n# Runs before the first commit\n")
+        self.write(self.repo / "lib/mix/tasks/writes.audit.ex", "defmodule Mix.Tasks.Writes.Audit do # one commit per step\n")
+        out = self.search("commit")
+        self.assertIn("check: 2 of 2 match", out)
+        self.assertNotIn("bin/setup", out)
+
     def test_an_empty_result_still_says_what_it_searched(self):
         self.write(self.repo / ".githooks/pre-commit", "# imports\n")
         out = self.search("payroll")

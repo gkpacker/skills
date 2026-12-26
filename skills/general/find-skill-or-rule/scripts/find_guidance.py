@@ -29,7 +29,8 @@ KINDS = (
     ("agent", r"(^|/)agents/.*\.md$"),
     ("instructions", r"(^|/)(CLAUDE|AGENTS|GEMINI)\.md$"),
     ("check", r"(^|/)(\.credo\.exs|\.check\.exs|\.?eslint[^/]*|biome\.jsonc?|\.rubocop\.yml|ruff\.toml|\.golangci\.ya?ml|\.pre-commit-config\.yaml|lefthook\.yml)$"
-              r"|(^|/)\.github/workflows/|(^|/)\.(husky|githooks)/|(^|/)\.claude/(hooks/|settings\.json$)|(^|/)tests?/.*(architecture|convention|guard|lint)"),
+              r"|(^|/)\.github/workflows/|(^|/)\.(husky|githooks)/|(^|/)\.claude/(hooks/|settings\.json$)|(^|/)tests?/.*(architecture|convention|guard|lint)"
+              r"|(^|/)(bin|scripts)/[^/]*(audit|check|guard|lint|verify)[^/]*$|(^|/)lib/mix/tasks/.*(audit|check|lint)"),
 )
 
 
