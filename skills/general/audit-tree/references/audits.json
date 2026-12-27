@@ -109,6 +109,7 @@
     "ecto-types-audit": "Verify Ecto cast, dump, load and equality contracts",
     "typespec-coverage-audit": "Find missing and removed public Elixir specs",
     "typespec-precision-audit": "Replace vague contracts with verified domain shapes",
+    "nil-contract-audit": "Find types that allow a nil nobody produces or deny one that production holds",
     "dialyzer-suppressions-audit": "Review Dialyzer exclusions and stale warning filters",
     "atom-safety-audit": "Trace atom creation and validate external input",
     "atom-modeling-audit": "Choose strings, closed atom types and Ecto enums",
