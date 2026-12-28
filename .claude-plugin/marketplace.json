@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "general-code-audit",
-      "description": "Code audits for any stack, audit-tree to run many in parallel, and install-code-rules",
+      "description": "Code audits for any stack, audit-tree to run many in parallel, install-code-rules and find-skill-or-rule",
       "source": "./",
       "strict": false,
       "skills": ["./skills/general"]
