@@ -122,6 +122,7 @@
     "with-clause-audit": "Trace Elixir with failures to the step that produced them",
     "ecto-changeset-audit": "Review casting, validation and persistence errors",
     "exunit-assertion-audit": "Find ExUnit tests that pass without checking their promise",
+    "exunit-setup-audit": "Find ExUnit setup that is copied or that bypasses the application",
     "ecto-sandbox-audit": "Verify SQL Sandbox ownership across test processes",
     "supervision-tree-audit": "Verify OTP restart scope and child dependencies",
     "genserver-necessity-audit": "Assess the need for a serialized process boundary",

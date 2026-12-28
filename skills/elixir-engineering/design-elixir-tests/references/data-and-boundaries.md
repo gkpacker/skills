@@ -2,6 +2,10 @@
 
 Use the smallest fixture that can affect the expected result.
 
+When a production function produces the state, call it in the setup; do not rebuild it with a
+factory override or a private helper. For this, shared helpers, named setups and `parameterize`,
+read [Test setup and helpers](../../elixir-rules/references/test-setup-and-helpers.md).
+
 ## Factories
 
 - Use the project's factory module (for example `MyApp.Factory`) as the public factory facade.
