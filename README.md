@@ -1,21 +1,22 @@
 # Skills
 
-Audit, product and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
+Audit, product, marketing and engineering skills for coding agents. Most work in any language or stack; the Elixir and Phoenix groups are optional.
 
-128 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
+128 audit skills for software projects, `audit-tree`, which runs many of them in parallel, 6 product management skills, 9 marketing skills, 10 Elixir engineering skills and `install-code-rules`, which writes agent rules for a repository.
 
-They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
+They work in Claude Code, Codex and other agents that read `SKILL.md`. Each audit covers one subject, looks for your project's rules before it judges and, by default, only writes a report: it edits code only when you ask. `domain-language-audit` also creates or updates your project's glossary file. The product skills change your tracker only when you ask. The marketing skills write copy and plans in the conversation, and publish or send nothing unless you ask. The engineering skills and `install-code-rules` write code, tests or rules when you use them.
 
-There are four groups:
+There are five groups:
 
 - [**General**](#general) (`skills/general`): 100 audits you can use across languages, plus `audit-tree` and `install-code-rules`. Pick audits that match your project. For example, `graphql-overfetch-audit` needs GraphQL and `query-plan-audit` targets PostgreSQL. Many include optional Elixir commands in `references/elixir.md`.
 - [**Elixir**](#elixir) (`skills/elixir`): 28 audits specific to Elixir, Phoenix, Ecto, Oban and the BEAM.
 - [**Elixir engineering**](#elixir-engineering) (`skills/elixir-engineering`): 10 skills: engineering rules, tests, queries, data scripts, a faster test suite and step-by-step refactors.
 - [**Product**](#product) (`skills/product`): 6 skills to challenge ideas, write specs, cut scope, plan projects, turn audit findings into tickets and review a roadmap, in any stack and with any tracker.
+- [**Marketing**](#marketing) (`skills/marketing`): 9 skills to understand customers, design and test a value proposition, and turn it into a clear brand story, page and funnel.
 
 ## Install
 
-In an Elixir project, install the general and Elixir groups: the Elixir skills refer to general ones. In any other project, install the general group. The Elixir engineering and product groups work alone. Skill descriptions use context in every session.
+In an Elixir project, install the general and Elixir groups: the Elixir skills refer to general ones. In any other project, install the general group. The Elixir engineering, product and marketing groups work alone. Skill descriptions use context in every session.
 
 ### Claude Code
 
@@ -25,6 +26,7 @@ In an Elixir project, install the general and Elixir groups: the Elixir skills r
 /plugin install elixir-code-audit@gkpacker-skills
 /plugin install elixir-engineering@gkpacker-skills
 /plugin install product-management@gkpacker-skills
+/plugin install marketing@gkpacker-skills
 ```
 
 Plugin skills have a prefix, for example `/general-code-audit:domain-language-audit`.
@@ -46,9 +48,10 @@ npx skills add gkpacker/skills                                             # all
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/general  # general only
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/elixir-engineering  # Elixir engineering only
 npx skills add https://github.com/gkpacker/skills/tree/main/skills/product  # product only
+npx skills add https://github.com/gkpacker/skills/tree/main/skills/marketing  # marketing only
 ```
 
-You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general`, `elixir`, `elixir-engineering` and `product`, not the groups themselves, and keep them side by side: some skills use files from others.
+You can also copy the skill folders into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). Copy the folders inside `general`, `elixir`, `elixir-engineering`, `product` and `marketing`, not the groups themselves, and keep them side by side: some skills use files from others.
 
 ## Use
 
@@ -57,6 +60,8 @@ Ask for a skill by name:
 > Use `domain-language-audit` on the orders context.
 
 > Use `product-manager`: should we build shared carts?
+
+> Use `review-brand-message` on our home page.
 
 To run several, use the `audit-tree` skill. With the Codex CLI installed, there is also a command:
 
@@ -353,6 +358,35 @@ Use only the steps you need.
 | [`plan-project`](skills/product/plan-project/SKILL.md) | Turn an agreed scope into milestones and ready tickets |
 | [`plan-audit-fixes`](skills/product/plan-audit-fixes/SKILL.md) | Turn audit findings into a short, ordered set of tickets |
 | [`review-roadmap`](skills/product/review-roadmap/SKILL.md) | Decide what to build next, defer and drop |
+
+## Marketing
+
+- **New offer:** `profile-customer` > `design-value-proposition` > `test-value-proposition`
+- **New message:** `write-brand-story` > `write-one-liner` > `write-landing-page` > `plan-sales-funnel`
+- **Something exists already:** `review-value-proposition` for the offer, `review-brand-message` for the words
+
+Use only the steps you need. The skills mark assumptions and missing proof instead of inventing customers, numbers or testimonials.
+
+### Value proposition
+
+| Skill | What it does |
+|---|---|
+| [`profile-customer`](skills/marketing/profile-customer/SKILL.md) | Map a segment's jobs, pains and gains from evidence |
+| [`design-value-proposition`](skills/marketing/design-value-proposition/SKILL.md) | Connect a product to the jobs, pains and gains that matter |
+| [`review-value-proposition`](skills/marketing/review-value-proposition/SKILL.md) | Assess a value proposition and compare it with alternatives |
+| [`test-value-proposition`](skills/marketing/test-value-proposition/SKILL.md) | Turn risky assumptions into small tests with a clear threshold |
+
+### Brand story
+
+| Skill | What it does |
+|---|---|
+| [`write-brand-story`](skills/marketing/write-brand-story/SKILL.md) | Turn an offer into a clear story with the customer as the hero |
+| [`write-one-liner`](skills/marketing/write-one-liner/SKILL.md) | Say what a business does in one clear, repeatable sentence |
+| [`write-landing-page`](skills/marketing/write-landing-page/SKILL.md) | Write a page that is clear in seconds and leads to one action |
+| [`plan-sales-funnel`](skills/marketing/plan-sales-funnel/SKILL.md) | Plan the lead magnet, emails, testimonials and referrals |
+| [`review-brand-message`](skills/marketing/review-brand-message/SKILL.md) | Find where a page, ad or email confuses the customer |
+
+These skills are an independent interpretation, in original words, of ideas from *Value Proposition Design* (Alexander Osterwalder, Yves Pigneur, Greg Bernarda and Alan Smith) and *Building a StoryBrand* and *Marketing Made Simple* (Donald Miller; the second with J.J. Peterson). They are not affiliated with or endorsed by the authors, Strategyzer or StoryBrand, whose names and trademarks belong to their owners. Read the books for the full methods.
 
 ## License
 

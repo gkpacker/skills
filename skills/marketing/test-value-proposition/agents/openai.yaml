@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Value Proposition"
+  short_description: "Turn risky assumptions into small tests with a clear threshold"
+  default_prompt: "Use $test-value-proposition to find the riskiest assumptions here and design the cheapest tests."

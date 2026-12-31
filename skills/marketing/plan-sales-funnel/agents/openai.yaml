@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Sales Funnel"
+  short_description: "Plan the lead magnet, emails, testimonials and referrals"
+  default_prompt: "Use $plan-sales-funnel to plan how interested people become customers of this product."

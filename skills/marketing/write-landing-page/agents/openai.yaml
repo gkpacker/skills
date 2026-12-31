@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Landing Page"
+  short_description: "Write a page that is clear in seconds and leads to one action"
+  default_prompt: "Use $write-landing-page to write a landing page for this offer, section by section."

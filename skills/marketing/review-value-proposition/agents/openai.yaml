@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Value Proposition"
+  short_description: "Assess a value proposition and compare it with alternatives"
+  default_prompt: "Use $review-value-proposition to assess this value proposition against its alternatives."

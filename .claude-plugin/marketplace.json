@@ -1,7 +1,7 @@
 {
   "name": "gkpacker-skills",
   "owner": { "name": "Gabriel Packer" },
-  "metadata": { "description": "Audit, product and engineering skills for software projects in any stack, with extras for Elixir and Phoenix" },
+  "metadata": { "description": "Audit, product, marketing and engineering skills for software projects in any stack, with extras for Elixir and Phoenix" },
   "plugins": [
     {
       "name": "general-code-audit",
@@ -30,6 +30,13 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/product"]
+    },
+    {
+      "name": "marketing",
+      "description": "Profile customers, design and test value propositions, and write brand stories, one-liners, landing pages and funnels",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/marketing"]
     }
   ]
 }
