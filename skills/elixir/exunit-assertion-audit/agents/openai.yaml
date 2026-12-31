@@ -1,0 +1,4 @@
+interface:
+  display_name: "ExUnit Assertion Audit"
+  short_description: "Find ExUnit tests that pass without checking"
+  default_prompt: "Use $exunit-assertion-audit to find ExUnit tests that pass without checking what they promise and report the evidence."

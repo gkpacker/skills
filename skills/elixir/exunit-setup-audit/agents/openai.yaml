@@ -1,0 +1,4 @@
+interface:
+  display_name: "ExUnit Setup Audit"
+  short_description: "Find repeated or hand-built ExUnit setup"
+  default_prompt: "Use $exunit-setup-audit to find ExUnit helpers and setup that are copied or that bypass the application, and report the evidence."

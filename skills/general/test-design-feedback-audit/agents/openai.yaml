@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Design Feedback Audit"
+  short_description: "Read hard-to-write tests as design evidence"
+  default_prompt: "Use $test-design-feedback-audit to read hard-to-write tests as evidence about the production design and report the evidence."

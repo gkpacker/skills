@@ -38,7 +38,8 @@ than one layer. State the distinct contract in each test.
   fails at random. Refute the formatted value, a decoded field or a scoped element.
 - Do not pin the size of a registry that new features extend. Two branches that raise the same number
   merge into a wrong count. Assert the structure, or compare with the registry itself.
-- Write the expected value by hand. Do not compute it with the code under test.
+- Write the expected value by hand. Do not compute it with the code under test, or paste what the program printed.
+- Try to pass the test with wrong code: a constant, a moved limit, an ignored argument. If you can, add the example that rejects it.
 - Test a provider's mapper against a captured response, not only a fixture built from its documentation.
 
 ## Wait for an event
