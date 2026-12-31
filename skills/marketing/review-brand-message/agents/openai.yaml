@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Brand Message"
+  short_description: "Find where a page, ad or email confuses the customer"
+  default_prompt: "Use $review-brand-message to find what is unclear in this page and how to fix it."

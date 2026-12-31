@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Value Proposition"
+  short_description: "Connect a product to the jobs, pains and gains that matter"
+  default_prompt: "Use $design-value-proposition to design a value proposition for this product and customer segment."

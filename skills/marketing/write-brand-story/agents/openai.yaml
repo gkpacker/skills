@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Brand Story"
+  short_description: "Turn an offer into a clear story with the customer as the hero"
+  default_prompt: "Use $write-brand-story to turn this product into a clear brand message with the customer as the hero."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write One-liner"
+  short_description: "Say what a business does in one clear, repeatable sentence"
+  default_prompt: "Use $write-one-liner to explain what this product does in one clear sentence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Profile Customer"
+  short_description: "Map a segment's jobs, pains and gains from evidence"
+  default_prompt: "Use $profile-customer to map the jobs, pains and gains of this customer segment."
